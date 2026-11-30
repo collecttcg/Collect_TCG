@@ -3,7 +3,7 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `5a47f09aad4807adb86e63dd45bdbda5700561fa`.
+- Development latest non-baseline commit: `ed26d977594d6914978ac03a655cf2407fac0968`.
 - Production latest non-baseline commit: `082e68685ebc0b6d049c9348ef98f3d4f143f179`.
 - Production rollback ref: `082e68685ebc0b6d049c9348ef98f3d4f143f179`.
 - Latest local release manifest: [`2026-11-30-v01`](release-manifests/2026-11-30-v01.txt) from `605b0c10b64567f9268785d1859b43904fbaf781`.
