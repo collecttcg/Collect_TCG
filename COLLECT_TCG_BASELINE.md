@@ -15,7 +15,7 @@ This section records GitHub state. The release manifest and workflow results det
 ## Production Facebook eBay post date — 2026-11-30-v01
 
 - Replaces Production 2026-11-27-v06 and promotes Dev 2026-11-30-v01 at `53dd160c9b8b4d909db27665ff1f4aac208a8255`. The Owner-only Facebook eBay post displays the current Malaysia/Singapore date below the title and refreshes it when copied. No SQL required.
-- Local generator fixtures cover date formatting across midnight, preview and clipboard output, empty selection and the Owner gate. Interactive desktop, mobile and Safari were not tested. Release and deployment verification pending.
+- Local generator fixtures cover date formatting across midnight, preview and clipboard output, empty selection and the Owner gate. Interactive desktop, mobile and Safari were not tested. Production CI verified the deployed files and both ZIPs. The last-known-good ref advanced to `082e68685ebc0b6d049c9348ef98f3d4f143f179`. [Release and packages](https://github.com/collecttcg/Collect_TCG/actions/runs/46334848475).
 
 
 ## Production Holding Strategy on Card Details — 2026-11-27-v06
