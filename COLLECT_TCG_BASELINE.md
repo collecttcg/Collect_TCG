@@ -12,6 +12,12 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production Facebook eBay post date — 2026-11-30-v01
+
+- Replaces Production 2026-11-27-v06 and promotes Dev 2026-11-30-v01 at `53dd160c9b8b4d909db27665ff1f4aac208a8255`. The Owner-only Facebook eBay post displays the current Malaysia/Singapore date below the title and refreshes it when copied. No SQL required.
+- Local generator fixtures cover date formatting across midnight, preview and clipboard output, empty selection and the Owner gate. Interactive desktop, mobile and Safari were not tested. Release and deployment verification pending.
+
+
 ## Production Holding Strategy on Card Details — 2026-11-27-v06
 
 - Replaces Production `2026-11-27-v05` and promotes Dev `2026-11-27-v07` at `9d679e6a15d6019f8b8265dba8a42b50a83e2080`. The private panel shows Holding Strategy and stacks its heading, strategy, tags and notes. Long URLs wrap. The Owner gate, Buyer Preview and previously applied migration are reused. No new SQL required.

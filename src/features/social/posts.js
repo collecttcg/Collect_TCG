@@ -2,7 +2,7 @@
 import { registerGiveawayPosts } from './posts-giveaway.js?v=2026-11-25-v02';
 import { registerMarketplacePosts } from './posts-marketplace.js?v=2026-11-22-v03';
 import { registerCardListPosts } from './posts-card-list.js?v=2026-11-25-v04';
-import { registerFacebookEbayPosts } from './posts-facebook-ebay.js?v=2026-11-25-v03';
+import { registerFacebookEbayPosts } from './posts-facebook-ebay.js?v=2026-11-30-v01';
 export function register(appContext){
 function compactGeneratedPostSpacing(value){
     const lines=String(value||"")
