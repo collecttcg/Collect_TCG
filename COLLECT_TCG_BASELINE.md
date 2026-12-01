@@ -15,7 +15,7 @@ This section records GitHub state. The release manifest and workflow results det
 ## Production Facebook link filters — 2026-12-01-v01
 
 - Replaces Production 2026-11-30-v01 and promotes Dev 2026-12-01-v02 at `1b0f933d526d936a7b2ffb20e0c8f4bda36c5182`. Owner Inventory Filters offers With Facebook link and Without Facebook link checkboxes alongside On eBay only. Both use existing private owner metadata. Buyer Preview and public views have no control or access. No SQL required.
-- Release verification pending.
+- Production CI, deployed file checks and both ZIP integrity checks passed. The last-known-good ref advanced to `2c4748625490a811ea81ac4bcc5130e379b75e72`. Local fixtures exercised both checkbox actions and buyer suppression. Interactive desktop, mobile and Safari were not tested. [Release and packages](https://github.com/collecttcg/Collect_TCG/actions/runs/46628352922).
 
 
 ## Production Facebook eBay post date — 2026-11-30-v01
