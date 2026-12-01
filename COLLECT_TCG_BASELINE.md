@@ -15,7 +15,7 @@ This section records GitHub state. The release manifest and workflow results det
 ## Production Facebook checkbox sizing — 2026-12-01-v02
 
 - Replaces Production 2026-12-01-v01 and promotes Dev 2026-12-01-v03 at `7bfcabf59053916da3a5c4572a14c161478b86cd`. Both Owner Facebook filters use the same desktop content-fit styling and checkbox dimensions as On eBay only. No SQL required.
-- Production release verification pending.
+- Production CI, live file comparisons, and both ZIP integrity checks passed. The rollback reference advanced to `8a09a611cd676840497cd0633e8c618277904fee`. Interactive desktop, mobile and Safari were not tested. [Release manifest](https://github.com/collecttcg/Collect_TCG/blob/main/release-manifests/2026-12-01-v02.txt).
 
 
 ## Production Facebook link filters — 2026-12-01-v01
