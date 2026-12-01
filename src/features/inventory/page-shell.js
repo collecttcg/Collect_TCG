@@ -345,6 +345,17 @@ function inventoryPageHTML(scopeMeta,scope){
           ` : ""}
 
           <a href="#/add" class="btn-primary owner-only" style="display:inline-block;">+ Add card</a>
+
+          ${appContext.isOwnerMode() ? `
+            <label class="ebay-only-filter owner-only">
+              <input type="checkbox" id="filterFacebookLinkWith" value="with">
+              <span>With Facebook link</span>
+            </label>
+            <label class="ebay-only-filter owner-only">
+              <input type="checkbox" id="filterFacebookLinkWithout" value="without">
+              <span>Without Facebook link</span>
+            </label>
+          ` : ""}
         </div>
 
         <div class="grade-shortcuts" id="gradeShortcuts" hidden></div>
