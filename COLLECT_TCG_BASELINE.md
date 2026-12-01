@@ -12,6 +12,11 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production Facebook title spacing — 2026-12-02-v01 (validation pending)
+
+- Promotes Development 2026-12-02-v01 at `6144604e8f570277e851ea205358112c27362104`. Removes whitespace around leading Facebook sales title tags and Card List entry prefixes; preserves spaces within tags and card names. Saved legacy sales titles are normalized when rendered or copied. No SQL required. Owner gating, eBay-link sharing heading and marketplace generators retained. Independent Production validation and deployment confirmation pending.
+
+
 ## Production Facebook checkbox sizing — 2026-12-01-v02
 
 - Replaces Production 2026-12-01-v01 and promotes Dev 2026-12-01-v03 at `7bfcabf59053916da3a5c4572a14c161478b86cd`. Both Owner Facebook filters use the same desktop content-fit styling and checkbox dimensions as On eBay only. No SQL required.
