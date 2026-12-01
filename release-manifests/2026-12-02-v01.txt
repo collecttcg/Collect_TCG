@@ -1,0 +1,14 @@
+Version: 2026-12-02-v01
+Previous Production: 2026-12-01-v02
+Development promoted from: 2026-12-02-v01 (source 6144604e8f570277e851ea205358112c27362104).
+Purpose: Compact Facebook title tag spacing.
+Source commit: bd6ebd84bf81e2ffa79f83d461637178810b73db
+Full ZIP: Collect-TCG-Production-2026-12-02-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-01-v02-to-2026-12-02-v01-patch.zip
+Changed files: Facebook post formatters, cache references, title fixtures, baseline and release workflow.
+SQL required: No new migration.
+Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Interactive desktop, mobile and Safari checks were not exercised by CI.
+
+bb351c66bb55675b9b2ffdcafdb54fe361eb18a487c0a80a9dfca0bce175742c  release/Collect-TCG-Production-2026-12-02-v01-full.zip
+1d8a1466367af8fc205cb31b7affabf86b71e40fb79ec2caa0fcdb264c5d499b  release/Collect-TCG-Production-2026-12-01-v02-to-2026-12-02-v01-patch.zip
