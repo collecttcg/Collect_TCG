@@ -1,0 +1,14 @@
+Version: 2026-12-01-v02
+Previous Production: 2026-12-01-v01
+Development promoted from: 2026-12-01-v03 (source 7bfcabf59053916da3a5c4572a14c161478b86cd).
+Purpose: Match Facebook link checkbox sizing to the eBay filter.
+Source commit: 315bed594bdbad71a4b05f89b2b3c5495a6d83bf
+Full ZIP: Collect-TCG-Production-2026-12-01-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-01-v01-to-2026-12-01-v02-patch.zip
+Changed files: Inventory filter CSS, stylesheet cache reference, baseline and release workflow.
+SQL required: No new migration.
+Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Interactive desktop, mobile and Safari checks were not exercised by CI.
+
+76163789abdf241a64bfe218b3e0af2695ec88db70db10bf66b2b4c9cf1fb8e4  release/Collect-TCG-Production-2026-12-01-v02-full.zip
+46e282917225734ba53ba269b5345a57a3add6f7f3935013ddcb0bc264178d76  release/Collect-TCG-Production-2026-12-01-v01-to-2026-12-01-v02-patch.zip
