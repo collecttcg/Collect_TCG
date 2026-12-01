@@ -12,9 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
-## Production Facebook title spacing — 2026-12-02-v01 (validation pending)
+## Production Facebook title spacing — 2026-12-02-v01
 
-- Promotes Development 2026-12-02-v01 at `6144604e8f570277e851ea205358112c27362104`. Removes whitespace around leading Facebook sales title tags and Card List entry prefixes; preserves spaces within tags and card names. Saved legacy sales titles are normalized when rendered or copied. No SQL required. Owner gating, eBay-link sharing heading and marketplace generators retained. Independent Production validation and deployment confirmation pending.
+- Replaces Production 2026-12-01-v02. Promotes Development 2026-12-02-v01 at `6144604e8f570277e851ea205358112c27362104`. Removes whitespace around leading Facebook sales title tags and Card List entry prefixes; preserves spaces within tags and card names. Saved legacy sales titles are normalized when rendered or copied. No SQL required. Owner gating, eBay-link sharing heading and marketplace generators retained.
+- Independent Production CI, title fixtures, full and patch ZIP integrity checks, Pages deployment and deployed-file verification passed. Last-known-good advanced to `ddf22c2860fe05494f3f45d0e91d99391141ceb7`. Interactive desktop, mobile and Safari were not tested. [Release and packages](https://github.com/collecttcg/Collect_TCG/actions/runs/46675573528). [Deployment](https://github.com/collecttcg/Collect_TCG/actions/runs/46675682859).
 
 
 ## Production Facebook checkbox sizing — 2026-12-01-v02
