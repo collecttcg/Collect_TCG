@@ -12,6 +12,12 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production Owner Overview Total sold — 2026-12-02-v04
+
+- Replaces Production 2026-12-02-v03. Promotes Dev 2026-12-02-v04 at `fc64856f74a87e88494a4ff50e2da457c5427ea6`. Adds a Total sold tile in Inventory Alerts. The tile counts the live listings eligible for the Sold page and links to it. No SQL required.
+- Release verification pending.
+
+
 ## Production gold eBay button — 2026-12-02-v03
 
 - Replaces Production 2026-12-02-v02 and promotes Dev 2026-12-02-v03 at `535e1fe9f527f3f24df03e289641668b42287249`. View on eBay shares the Contact to Buy gold gradient and foreground in Card Details. No SQL required.
