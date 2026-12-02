@@ -12,6 +12,12 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production gold eBay button — 2026-12-02-v03
+
+- Replaces Production 2026-12-02-v02 and promotes Dev 2026-12-02-v03 at `535e1fe9f527f3f24df03e289641668b42287249`. View on eBay shares the Contact to Buy gold gradient and foreground in Card Details. No SQL required.
+- Production release verification pending.
+
+
 ## Production Facebook sold-price template — 2026-12-02-v02
 
 - Replaces Production 2026-12-02-v01. Promotes Dev 2026-12-02-v02 at `36b0ae063ce7bffacfd1f257f5205917fd6d4a67`. Sold Single Card Posts now show prices as USD $35. The existing currency, numeric formatting and missing-price fallback are retained. No SQL required.
