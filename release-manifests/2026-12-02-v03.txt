@@ -1,0 +1,14 @@
+Version: 2026-12-02-v03
+Previous Production: 2026-12-02-v02
+Development promoted from: 2026-12-02-v03 (source 535e1fe9f527f3f24df03e289641668b42287249).
+Purpose: Match the View on eBay button to Contact to Buy.
+Source commit: f53910080868baef2c8cb125629f9e7f03cea7d6
+Full ZIP: Collect-TCG-Production-2026-12-02-v03-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-02-v02-to-2026-12-02-v03-patch.zip
+Changed files: Card Details stylesheet, stylesheet cache reference, baseline and release workflow.
+SQL required: No new migration.
+Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Interactive desktop, mobile and Safari checks were not exercised by CI.
+
+a5605a024da270ff6b51addea7d0e2897e8ecad9e50a2ff2cfc810fab8e1c041  release/Collect-TCG-Production-2026-12-02-v03-full.zip
+14e2b8cf69882eb4c8f3d264ea7066107ad6d02d3460157bba7f2a6c3767d1a8  release/Collect-TCG-Production-2026-12-02-v02-to-2026-12-02-v03-patch.zip
