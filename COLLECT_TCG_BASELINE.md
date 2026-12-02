@@ -15,7 +15,7 @@ This section records GitHub state. The release manifest and workflow results det
 ## Production Owner Overview Total sold — 2026-12-02-v04
 
 - Replaces Production 2026-12-02-v03. Promotes Dev 2026-12-02-v04 at `fc64856f74a87e88494a4ff50e2da457c5427ea6`. Adds a Total sold tile in Inventory Alerts. The tile counts the live listings eligible for the Sold page and links to it. No SQL required.
-- Release verification pending.
+- Production repository and CI checks, deployed-file comparisons, and both ZIP integrity checks passed. A local fixture verified zero and populated counts, draft and archive exclusion, the Sold link, and the Owner gate. Rollback advanced to `d4712d8bbe3610b82ad461560badc90289db183e`. Interactive desktop, mobile and Safari were not tested. [Release and packages](https://github.com/collecttcg/Collect_TCG/actions/runs/46903018298).
 
 
 ## Production gold eBay button — 2026-12-02-v03
