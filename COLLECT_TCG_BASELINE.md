@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `6175f36762311e83e65f3c4a494211a7f0b38935`.
-- Production latest non-baseline commit: `30593d57c5e432a409b268e12b4a167c717553e4`.
-- Production rollback ref: `46afaac663e2810c01694478d98a6c681292ed82`.
-- Latest local release manifest: [`2026-12-02-v02`](release-manifests/2026-12-02-v02.txt) from `e96cd7011ed3247e0e83219f12397633bccbb37d`.
-- Latest local change: `30593d57c5e432a409b268e12b4a167c717553e4` · Production 2026-12-02-v03: promote gold View on eBay button.
+- Production latest non-baseline commit: `ab68f113da4892cd03aef98dae6d64d311f12368`.
+- Production rollback ref: `ab68f113da4892cd03aef98dae6d64d311f12368`.
+- Latest local release manifest: [`2026-12-02-v03`](release-manifests/2026-12-02-v03.txt) from `f53910080868baef2c8cb125629f9e7f03cea7d6`.
+- Latest local change: `ab68f113da4892cd03aef98dae6d64d311f12368` · Production 2026-12-02-v03: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
