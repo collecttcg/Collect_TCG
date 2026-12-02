@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `fdae22ea31bc51c94bae639741c2b4a8d969a774`.
-- Production latest non-baseline commit: `5f71cfd43fd41d6c19239fd13e290a8b78e4c1e0`.
-- Production rollback ref: `ab68f113da4892cd03aef98dae6d64d311f12368`.
-- Latest local release manifest: [`2026-12-02-v03`](release-manifests/2026-12-02-v03.txt) from `f53910080868baef2c8cb125629f9e7f03cea7d6`.
-- Latest local change: `5f71cfd43fd41d6c19239fd13e290a8b78e4c1e0` · Production 2026-12-02-v04: add Total sold to Owner Overview.
+- Production latest non-baseline commit: `d4712d8bbe3610b82ad461560badc90289db183e`.
+- Production rollback ref: `d4712d8bbe3610b82ad461560badc90289db183e`.
+- Latest local release manifest: [`2026-12-02-v04`](release-manifests/2026-12-02-v04.txt) from `799003aad1962ca6dace3f9d33c94aee320102d6`.
+- Latest local change: `d4712d8bbe3610b82ad461560badc90289db183e` · Production 2026-12-02-v04: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
