@@ -12,6 +12,12 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production Facebook sold-price template — 2026-12-02-v02
+
+- Replaces Production 2026-12-02-v01. Promotes Dev 2026-12-02-v02 at `36b0ae063ce7bffacfd1f257f5205917fd6d4a67`. Sold Single Card Posts now show prices as USD $35. The existing currency, numeric formatting and missing-price fallback are retained. No SQL required.
+- Sold-price fixture and JavaScript checks passed locally. Interactive desktop, mobile and Safari were not tested. Release verification pending.
+
+
 ## Production Facebook title spacing — 2026-12-02-v01
 
 - Replaces Production 2026-12-01-v02. Promotes Development 2026-12-02-v01 at `6144604e8f570277e851ea205358112c27362104`. Removes whitespace around leading Facebook sales title tags and Card List entry prefixes; preserves spaces within tags and card names. Saved legacy sales titles are normalized when rendered or copied. No SQL required. Owner gating, eBay-link sharing heading and marketplace generators retained.
