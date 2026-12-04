@@ -15,7 +15,7 @@ This section records GitHub state. The release manifest and workflow results det
 ## Production Total sold value — 2026-12-04-v01
 
 - Replaces Production 2026-12-02-v04. Promotes Dev 2026-12-04-v01 at `6b655ba15de8ad53a6db58a11fa60615e4631126`. Owner Overview sums the saved MYR price once per live Sold listing, shows the count and missing-price coverage, and links to Sold. No SQL required.
-- Sold-value release verification pending.
+- Repository and focused sold-value checks, CI, deployed-file comparisons and both ZIP integrity checks passed. Rollback advanced to `34e972bc4bcd903442c5194d6731d81b22e3a070`. Interactive desktop, mobile and Safari were not tested. [Release and packages](https://github.com/collecttcg/Collect_TCG/actions/runs/47233899704).
 
 
 ## Production Owner Overview Total sold — 2026-12-02-v04
