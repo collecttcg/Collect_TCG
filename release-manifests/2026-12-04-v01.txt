@@ -1,0 +1,14 @@
+Version: 2026-12-04-v01
+Previous Production: 2026-12-02-v04
+Development promoted from: 2026-12-04-v01 (source 6b655ba15de8ad53a6db58a11fa60615e4631126).
+Purpose: Show total sold value in Owner Overview.
+Source commit: 82ba3ecb0ec8d4189d3aada623d57ebbfe7b3a80
+Full ZIP: Collect-TCG-Production-2026-12-04-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-02-v04-to-2026-12-04-v01-patch.zip
+Changed files: Owner Overview value and tile renderers, cache references, baseline and release workflow.
+SQL required: No new migration.
+Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Interactive desktop, mobile and Safari checks were not exercised by CI.
+
+7ad0a224896a047f69abe41287891322f4678e686efa422f5775a3ae5fa2271c  release/Collect-TCG-Production-2026-12-04-v01-full.zip
+69d18c4e9d9e529b5165ca9a7047e4927510f5ccecfaff27399e723ef34f299d  release/Collect-TCG-Production-2026-12-02-v04-to-2026-12-04-v01-patch.zip
