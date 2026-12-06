@@ -1,0 +1,14 @@
+Version: 2026-12-07-v01
+Previous Production: 2026-12-06-v02
+Development promoted from: 2026-12-07-v01 (source 23880337d5132d6b9b02d0e9a9e3b51be0413379).
+Purpose: Default Newly Added Inventory to newest creation time first.
+Source commit: be8155acb2e4b711bf302f527e17e09143c8b227
+Full ZIP: Collect-TCG-Production-2026-12-07-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-06-v02-to-2026-12-07-v01-patch.zip
+Changed files: Inventory page, routing, cache references, baseline and release workflow.
+SQL required: None.
+Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Invoice tests use synthetic storage and a stub PDF reader at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised.
+
+cdc65a7b9c6377c921a4f0f77c21cc2ac3207e4e6cd2d1fbe27fdd00646a2504  release/Collect-TCG-Production-2026-12-07-v01-full.zip
+f3bd30eecb34061bc6b51b47b7f8a97f8e074785952b3a9f4fdddc8024a69396  release/Collect-TCG-Production-2026-12-06-v02-to-2026-12-07-v01-patch.zip
