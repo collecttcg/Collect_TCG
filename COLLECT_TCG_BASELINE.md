@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `eb1293962133289f83d431c3425a22908506749c`.
-- Production latest non-baseline commit: `b228a82ac41580bf05c29f82159714b44fc952f1`.
+- Production latest non-baseline commit: `d3e1e5d6b3b23d0117c67c7ce95db7c85a130e0d`.
 - Production rollback ref: `34e972bc4bcd903442c5194d6731d81b22e3a070`.
 - Latest local release manifest: [`2026-12-04-v01`](release-manifests/2026-12-04-v01.txt) from `82ba3ecb0ec8d4189d3aada623d57ebbfe7b3a80`.
-- Latest local change: `b228a82ac41580bf05c29f82159714b44fc952f1` · chore: refresh Production SEO card pages [skip ci].
+- Latest local change: `d3e1e5d6b3b23d0117c67c7ce95db7c85a130e0d` · Production 2026-12-06-v01: promote owner-session security.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
