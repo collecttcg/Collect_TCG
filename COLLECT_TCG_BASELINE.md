@@ -14,7 +14,7 @@ This section records GitHub state. The release manifest and workflow results det
 
 ## Production owner-session security — 2026-12-06-v01
 
-Promotes Development 2026-12-05-v01 (dc833529015333ca1fb52a97b0640d6a518d0d08) over Production 2026-12-04-v01. Owner access uses the masked login dialog. A verified owner signing out or switching identities invalidates the previous screen and pending browser work. No database migration. Production release checks cover authentication fixtures, deployed files, package integrity and rollback.
+Promotes Development 2026-12-05-v01 (dc833529015333ca1fb52a97b0640d6a518d0d08) over Production 2026-12-04-v01. Owner access uses the masked login dialog. A verified owner signing out or switching identities invalidates the previous screen and pending browser work. No database migration. [Production release checks](https://github.com/collecttcg/Collect_TCG/actions/runs/47640253535) passed, including authentication fixtures, owner isolation, deployed-file comparisons and both ZIP integrity checks. Verified rollback ref `eb29a0b0609b201b9a1804afdd5ed73dd7bca6dc`. Interactive desktop, mobile and Safari checks were not performed.
 
 ## Production Total sold value — 2026-12-04-v01
 
