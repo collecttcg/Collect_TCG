@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-06-v01 — Promote Owner session security.
+# 2026-12-06-v02 — Promote private listing and invoice protections.
 on:
   workflow_dispatch:
   push:
@@ -26,6 +26,19 @@ jobs:
           set -euo pipefail
           test -s docs/BACKUP-RECOVERY.md
           git ls-remote --exit-code origin refs/heads/production-last-known-good
+      - name: Check privacy migrations using a disposable database
+        run: |
+          PG_BIN="$(pg_config --bindir)"
+          PG_DIR="$(mktemp -d)"
+          "$PG_BIN/initdb" -D "$PG_DIR/data" --auth=trust
+          "$PG_BIN/pg_ctl" -D "$PG_DIR/data" -o "-k $PG_DIR -p 55432 -c listen_addresses=''" -w start
+          trap '"$PG_BIN/pg_ctl" -D "$PG_DIR/data" -m fast stop' EXIT
+          "$PG_BIN/psql" -X -h "$PG_DIR" -p 55432 -v ON_ERROR_STOP=1 -d postgres -f tests/privacy-migrations.psql
+      - name: Check invoice privacy at desktop and mobile widths
+        run: |
+          python -m venv "$RUNNER_TEMP/invoice-browser"
+          "$RUNNER_TEMP/invoice-browser/bin/pip" install playwright==1.55.0
+          "$RUNNER_TEMP/invoice-browser/bin/python" tests/invoice-privacy-browser.py
       - name: Validate Production JavaScript
         run: |
           set -euo pipefail
@@ -193,7 +206,7 @@ jobs:
           grep -Fq 'https://collecttcg.github.io/Collect_TCG/reviews/' sitemap.xml
           test -s robots.txt
           test -s seo-slugs.json
-          test -s owner-card-routes.json
+          test ! -e owner-card-routes.json
           grep -q 'Allow: /' robots.txt
           grep -q '<urlset' sitemap.xml
           grep -q 'index,follow,max-image-preview:large' cards/*/index.html
@@ -201,7 +214,7 @@ jobs:
       - name: Commit refreshed SEO pages
         run: |
           set -euo pipefail
-          git add collections/one-piece-carddass-hyper-battle/index.html cards reviews/index.html sitemap.xml robots.txt seo-slugs.json owner-card-routes.json
+          git add collections/one-piece-carddass-hyper-battle/index.html cards reviews/index.html sitemap.xml robots.txt seo-slugs.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -211,9 +224,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-06-v01
-          PREVIOUS_VERSION: 2026-12-04-v01
-          PREVIOUS_COMMIT: 82ba3ecb0ec8d4189d3aada623d57ebbfe7b3a80
+          RELEASE_VERSION: 2026-12-06-v02
+          PREVIOUS_VERSION: 2026-12-06-v01
+          PREVIOUS_COMMIT: 347a34ba11477aed3c206d1ace82bb3a6296f64f
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -230,10 +243,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-06-v01-packages
+          name: Collect-TCG-Production-2026-12-06-v02-packages
           path: |
-            release/Collect-TCG-Production-2026-12-06-v01-full.zip
-            release/Collect-TCG-Production-2026-12-04-v01-to-2026-12-06-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-06-v02-full.zip
+            release/Collect-TCG-Production-2026-12-06-v01-to-2026-12-06-v02-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -241,27 +254,27 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-06-v01.txt'
+          MANIFEST='release-manifests/2026-12-06-v02.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-06-v01'
-            echo 'Previous Production: 2026-12-04-v01'
-            echo 'Development promoted from: 2026-12-05-v01 (source dc833529015333ca1fb52a97b0640d6a518d0d08).'
-            echo 'Purpose: Protect Owner sign-in and clear previous-account screens.'
+            echo 'Version: 2026-12-06-v02'
+            echo 'Previous Production: 2026-12-06-v01'
+            echo 'Development promoted from: 2026-12-06-v01 (source c7758b963c6c7898afa077354f0b27ac6bd680b0).'
+            echo 'Purpose: Protect hidden listings, invoices, public card feeds and Owner Insights.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-06-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-04-v01-to-2026-12-06-v01-patch.zip'
-            echo 'Changed files: Owner authentication, editor session listener, login fixtures, cache references, baseline and release workflow.'
-            echo 'SQL required: No new migration.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-06-v02-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-06-v01-to-2026-12-06-v02-patch.zip'
+            echo 'Changed files: SEO generator and outputs, routing, invoice history, startup and cache references, privacy migrations, tests, workflows and baseline.'
+            echo 'SQL required: Two shared migrations. Application and verification recorded separately in the baseline.'
             echo 'Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
-            echo 'Validation limitations: Interactive desktop, mobile and Safari checks were not exercised by CI.'
+            echo 'Validation limitations: Invoice tests use synthetic storage and a stub PDF reader at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised.'
             echo
             cat release/checksums.txt
           } > "$MANIFEST"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-06-v01: record package validation'
+          git commit -m 'Production 2026-12-06-v02: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
@@ -279,7 +292,7 @@ jobs:
                 break
               fi
             done
-            if [[ "$MATCH" == true ]]; then
+            if [[ "$MATCH" == true ]] && [[ "$(curl -sS -o /dev/null -w '%{http_code}' --head --max-time 10 "$BASE/owner-card-routes.json?release=$GITHUB_SHA")" == 404 ]]; then
               git push --force-with-lease="$ROLLBACK_REF:$PREVIOUS_ROLLBACK" origin "HEAD:$ROLLBACK_REF"
               exit 0
             fi
