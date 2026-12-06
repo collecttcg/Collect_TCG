@@ -1,0 +1,14 @@
+Version: 2026-12-06-v01
+Previous Production: 2026-12-04-v01
+Development promoted from: 2026-12-05-v01 (source dc833529015333ca1fb52a97b0640d6a518d0d08).
+Purpose: Protect Owner sign-in and clear previous-account screens.
+Source commit: 347a34ba11477aed3c206d1ace82bb3a6296f64f
+Full ZIP: Collect-TCG-Production-2026-12-06-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-04-v01-to-2026-12-06-v01-patch.zip
+Changed files: Owner authentication, editor session listener, login fixtures, cache references, baseline and release workflow.
+SQL required: No new migration.
+Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Interactive desktop, mobile and Safari checks were not exercised by CI.
+
+f9ee66b11bff7d293ff3e93fcc874199cf42862542d238cb1c4a53e419d3a7e4  release/Collect-TCG-Production-2026-12-06-v01-full.zip
+ee0641b62993f53db8cae1be6ca7fa6f81cfaea585668693f5aa508593fb5276  release/Collect-TCG-Production-2026-12-04-v01-to-2026-12-06-v01-patch.zip
