@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production owner-session security — 2026-12-06-v01
+
+Promotes Development 2026-12-05-v01 (dc833529015333ca1fb52a97b0640d6a518d0d08) over Production 2026-12-04-v01. Owner access uses the masked login dialog. A verified owner signing out or switching identities invalidates the previous screen and pending browser work. No database migration. Production release checks cover authentication fixtures, deployed files, package integrity and rollback.
+
 ## Production Total sold value — 2026-12-04-v01
 
 - Replaces Production 2026-12-02-v04. Promotes Dev 2026-12-04-v01 at `6b655ba15de8ad53a6db58a11fa60615e4631126`. Owner Overview sums the saved MYR price once per live Sold listing, shows the count and missing-price coverage, and links to Sold. No SQL required.
