@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `806c5f418a1f71fb2e4edfaf4a460cf3f1215c97`.
-- Production latest non-baseline commit: `eb2741b2d90cf63be8a97bd29fc4f40ba7b69645`.
-- Production rollback ref: `eb29a0b0609b201b9a1804afdd5ed73dd7bca6dc`.
-- Latest local release manifest: [`2026-12-06-v01`](release-manifests/2026-12-06-v01.txt) from `347a34ba11477aed3c206d1ace82bb3a6296f64f`.
-- Latest local change: `eb2741b2d90cf63be8a97bd29fc4f40ba7b69645` · Validate invoice cleanup against the Production browser database.
+- Production latest non-baseline commit: `0e568ede1c70137707fbc6600a989a46ff4c44bc`.
+- Production rollback ref: `0e568ede1c70137707fbc6600a989a46ff4c44bc`.
+- Latest local release manifest: [`2026-12-06-v02`](release-manifests/2026-12-06-v02.txt) from `ad38889d3f6321f85882e477d630405030617920`.
+- Latest local change: `0e568ede1c70137707fbc6600a989a46ff4c44bc` · Production 2026-12-06-v02: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
