@@ -1,0 +1,14 @@
+Version: 2026-12-06-v02
+Previous Production: 2026-12-06-v01
+Development promoted from: 2026-12-06-v01 (source c7758b963c6c7898afa077354f0b27ac6bd680b0).
+Purpose: Protect hidden listings, invoices, public card feeds and Owner Insights.
+Source commit: ad38889d3f6321f85882e477d630405030617920
+Full ZIP: Collect-TCG-Production-2026-12-06-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-06-v01-to-2026-12-06-v02-patch.zip
+Changed files: SEO generator and outputs, routing, invoice history, startup and cache references, privacy migrations, tests, workflows and baseline.
+SQL required: Two shared migrations. Application and verification recorded separately in the baseline.
+Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Invoice tests use synthetic storage and a stub PDF reader at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised.
+
+c99d135e3d05a2b6686061c97b11298cc514ef155dbd3059db78e46a9de73415  release/Collect-TCG-Production-2026-12-06-v02-full.zip
+cfab56b1d4ea6b7b3e595e43a3beb7f5bcda3c8e0ec89f182c521a3846e32bbd  release/Collect-TCG-Production-2026-12-06-v01-to-2026-12-06-v02-patch.zip
