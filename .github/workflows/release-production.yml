@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-06-v02 — Promote private listing and invoice protections.
+# 2026-12-07-v01 — Newly Added Inventory sorting.
 on:
   workflow_dispatch:
   push:
@@ -39,6 +39,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/invoice-browser"
           "$RUNNER_TEMP/invoice-browser/bin/pip" install playwright==1.55.0
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/invoice-privacy-browser.py
+          "$RUNNER_TEMP/invoice-browser/bin/python" tests/newly-added-sort.py .
       - name: Validate Production JavaScript
         run: |
           set -euo pipefail
@@ -224,9 +225,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-06-v02
-          PREVIOUS_VERSION: 2026-12-06-v01
-          PREVIOUS_COMMIT: 347a34ba11477aed3c206d1ace82bb3a6296f64f
+          RELEASE_VERSION: 2026-12-07-v01
+          PREVIOUS_VERSION: 2026-12-06-v02
+          PREVIOUS_COMMIT: ad38889d3f6321f85882e477d630405030617920
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -243,10 +244,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-06-v02-packages
+          name: Collect-TCG-Production-2026-12-07-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-06-v02-full.zip
-            release/Collect-TCG-Production-2026-12-06-v01-to-2026-12-06-v02-patch.zip
+            release/Collect-TCG-Production-2026-12-07-v01-full.zip
+            release/Collect-TCG-Production-2026-12-06-v02-to-2026-12-07-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -254,18 +255,18 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-06-v02.txt'
+          MANIFEST='release-manifests/2026-12-07-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-06-v02'
-            echo 'Previous Production: 2026-12-06-v01'
-            echo 'Development promoted from: 2026-12-06-v01 (source c7758b963c6c7898afa077354f0b27ac6bd680b0).'
-            echo 'Purpose: Protect hidden listings, invoices, public card feeds and Owner Insights.'
+            echo 'Version: 2026-12-07-v01'
+            echo 'Previous Production: 2026-12-06-v02'
+            echo 'Development promoted from: 2026-12-07-v01 (source 23880337d5132d6b9b02d0e9a9e3b51be0413379).'
+            echo 'Purpose: Default Newly Added Inventory to newest creation time first.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-06-v02-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-06-v01-to-2026-12-06-v02-patch.zip'
-            echo 'Changed files: SEO generator and outputs, routing, invoice history, startup and cache references, privacy migrations, tests, workflows and baseline.'
-            echo 'SQL required: Two shared migrations. Application and verification recorded separately in the baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-07-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-06-v02-to-2026-12-07-v01-patch.zip'
+            echo 'Changed files: Inventory page, routing, cache references, baseline and release workflow.'
+            echo 'SQL required: None.'
             echo 'Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Invoice tests use synthetic storage and a stub PDF reader at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised.'
             echo
@@ -274,7 +275,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-06-v02: record package validation'
+          git commit -m 'Production 2026-12-07-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
