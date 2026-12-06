@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/release-production.yml']
+    paths: ['.github/workflows/release-production.yml', 'tests/invoice-privacy-browser.py', 'tests/privacy-migrations.psql']
 permissions:
   contents: write
   actions: read

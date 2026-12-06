@@ -14,7 +14,7 @@ with sync_playwright() as w:
    else:route.fulfill(body=(root/path.lstrip('/')).read_text(),content_type='text/javascript')
   p.route('**/*',serve);p.goto('http://fixture.test')
   p.evaluate("""async()=>{window.confirm=()=>true;window.owner=true;
-   const db=await new Promise(ok=>{let r=indexedDB.open("collect-tcg-invoices",1);r.onupgradeneeded=()=>r.result.createObjectStore("invoices",{keyPath:"sequence"});r.onsuccess=()=>ok(r.result)});
+   const db=await new Promise(ok=>{let r=indexedDB.open("collect-tcg-invoices-production",1);r.onupgradeneeded=()=>r.result.createObjectStore("invoices",{keyPath:"sequence"});r.onsuccess=()=>ok(r.result)});
    await new Promise(ok=>{let t=db.transaction("invoices","readwrite");for(let i=1;i<=3;i++)t.objectStore("invoices").put({sequence:i,pdf:new Blob(["PDF123"])});t.oncomplete=ok});
    window.context={view:document.querySelector("main"),$:id=>document.getElementById(id),inventoryToolsSwitcher:()=>"",cards:[],requireOwner:()=>window.owner,isOwnerMode:()=>window.owner,supabaseClient:{storage:{from:()=>({list:async()=>({data:[1,2].map(i=>({id:String(i),name:String(i).padStart(10,"0")+".pdf"}))}),download:async path=>({data:new Blob([path.endsWith("1.pdf")?"PDF123":"PDF456"])})})}}};
    const {renderInvoiceGenerator}=await import("/src/features/owner/invoice.js");renderInvoiceGenerator(context)}""")
