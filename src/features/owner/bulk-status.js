@@ -750,7 +750,7 @@ function renderInventoryToolsPage(){
 
     const pageHead=appContext.view.querySelector(".page-head");
     if(pageHead){
-      pageHead.insertAdjacentHTML("afterend",appContext.inventoryToolsSwitcher(mode,submode)+appContext.ownerAlertsDashboardHTML());
+      pageHead.insertAdjacentHTML("afterend",appContext.ownerAlertsDashboardHTML()+appContext.inventoryToolsSwitcher(mode,submode));
       appContext.refreshOwnerReservedAgeUI(false);
     }
   }

@@ -12,6 +12,23 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-08-v01 · Inventory Tools and per-photo watermark
+
+Promotes Development 2026-12-08-v03 at `251cc6d84b8da097885392260d11102178689af0` over Production 2026-12-07-v01. Inventory Tools keeps the existing tools in four groups, hides zero-count alerts, and leaves Storage behind Settings. The Owner Overview stays above the tool cards on Bulk Edit, Data Quality, eBay, Records, invoices, unassigned owners and Settings. The Records Buyer Messages tab is removed. `#/inventory-tools?mode=activity&sub=buyer-messages` opens eBay Messages. Each listing photo keeps CTA + QR only or Logo + CTA + QR on `card_image_variants.watermark_style`. Original clears it. A null style stays Watermarked and is not rewritten as the corner-logo style. Rotate, PSA privacy, banner move and bulk reapply use the saved or chosen style.
+
+SQL status: Applied and verified (shared, applied 2026-12-08 before promotion). Shared migration `20261208040908` (`add_card_image_variants_watermark_style`) is recorded in `migrations/2026/2026-12-08-v03-CARD-IMAGE-WATERMARK-STYLE.sql`. This release does not run SQL.
+
+Dev-only differences left in Development: repository layout under `dev/`, Development scanner endpoint, Development analytics-test exclusion, Development `main.js` enhancement imports, Development cache-version numbers, Development SEO pages, and the Development release workflow. No other application commits exist between the last promoted Dev source `23880337d5132d6b9b02d0e9a9e3b51be0413379` and `251cc6d84`.
+
+Refactoring:
+- Reviewed: Inventory Tools switcher, alert renderer, eBay and invoice headers, and watermark save, reopen, rotate, PSA privacy and bulk reapply.
+- Refactoring performed: One frame helper places the overview and tool cards together. One style helper decides what is saved, redrawn or labeled.
+- Reason: Separate page headers and a watermarked photo being treated as Logo + CTA + QR were the behaviors this promotion changes.
+- Files affected: `src/features/owner/tools.js`, `src/features/owner/dashboard.js`, `src/features/media/images.js`, `src/features/owner/forms.js`, `src/features/owner/editor.js`, `src/features/owner/image-maintenance.js`, `src/services/catalogue.js`.
+- Deferred refactoring: Splitting `tools.js` remains broader than this layout change.
+
+Validation follows the Production release workflow. Native Safari and a live owner session are not part of this release.
+
 ## Production 2026-12-07-v01 · Newly Added Inventory
 
 Selecting Newly Added defaults Inventory to Newest Added (creation time descending). Direct links without a sort use the same default. Explicit alternate sorts persist on refresh. No SQL required. Previous version 2026-12-06-v02. Promotes Dev 2026-12-07-v01 at 23880337d5132d6b9b02d0e9a9e3b51be0413379.

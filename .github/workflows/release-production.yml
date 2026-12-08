@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-07-v01 — Newly Added Inventory sorting.
+# 2026-12-08-v01 — Inventory Tools layout, overview on every tool card, and per-photo watermark style.
 on:
   workflow_dispatch:
   push:
@@ -40,6 +40,7 @@ jobs:
           "$RUNNER_TEMP/invoice-browser/bin/pip" install playwright==1.55.0
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/invoice-privacy-browser.py
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/newly-added-sort.py .
+          "$RUNNER_TEMP/invoice-browser/bin/python" tests/inventory-tools-layout.py .
       - name: Validate Production JavaScript
         run: |
           set -euo pipefail
@@ -47,6 +48,7 @@ jobs:
           node --check tools/generate-seo.mjs
           node --check tools/check-production.mjs
           node --check tools/check-seo-workflow.mjs
+          node --test tests/watermark-style.test.mjs tests/inventory-tools-layout.test.mjs
       - name: Validate Production and retained contracts
         shell: bash
         run: |
@@ -62,7 +64,7 @@ jobs:
           grep -Fq 'const daysListed=validCreatedAt' src/services/analytics.js
           ! sed -n '/async function captureSaleConversionSnapshot(card)/,/function getAnalyticsSessionId()/p' src/services/analytics.js | grep -Fq '2000-01-01'
           grep -Fq 'analytics.js?v=' src/app/register-features.js
-          grep -Fq 'For additional security and documentation' src/features/owner/dashboard.js
+          grep -Fq 'For additional security and documentation' src/features/owner/ebay-messages.js
           grep -Fq 'Messages · ban list · listing status' src/features/owner/ebay-messages.js
           grep -Fq "['messages','eBay Messages']" src/features/owner/ebay-messages.js
           grep -Fq "['banlist','eBay Ban List']" src/features/owner/ebay-messages.js
@@ -225,9 +227,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-07-v01
-          PREVIOUS_VERSION: 2026-12-06-v02
-          PREVIOUS_COMMIT: ad38889d3f6321f85882e477d630405030617920
+          RELEASE_VERSION: 2026-12-08-v01
+          PREVIOUS_VERSION: 2026-12-07-v01
+          PREVIOUS_COMMIT: be8155acb2e4b711bf302f527e17e09143c8b227
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -244,10 +246,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-07-v01-packages
+          name: Collect-TCG-Production-2026-12-08-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-07-v01-full.zip
-            release/Collect-TCG-Production-2026-12-06-v02-to-2026-12-07-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-08-v01-full.zip
+            release/Collect-TCG-Production-2026-12-07-v01-to-2026-12-08-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -255,27 +257,27 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-07-v01.txt'
+          MANIFEST='release-manifests/2026-12-08-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-07-v01'
-            echo 'Previous Production: 2026-12-06-v02'
-            echo 'Development promoted from: 2026-12-07-v01 (source 23880337d5132d6b9b02d0e9a9e3b51be0413379).'
-            echo 'Purpose: Default Newly Added Inventory to newest creation time first.'
+            echo 'Version: 2026-12-08-v01'
+            echo 'Previous Production: 2026-12-07-v01'
+            echo 'Development promoted from: 2026-12-08-v03 (source 251cc6d84b8da097885392260d11102178689af0).'
+            echo 'Purpose: Inventory Tools four-group layout, Owner Overview on every tool card, Records Buyer Messages redirect, and per-photo watermark style.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-07-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-06-v02-to-2026-12-07-v01-patch.zip'
-            echo 'Changed files: Inventory page, routing, cache references, baseline and release workflow.'
-            echo 'SQL required: None.'
-            echo 'Validation: Card Details post action and Owner sign-in fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
-            echo 'Validation limitations: Invoice tests use synthetic storage and a stub PDF reader at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-08-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-07-v01-to-2026-12-08-v01-patch.zip'
+            echo 'Changed files: Inventory Tools, Owner Overview, eBay Messages redirect, image watermark save and reload, cache references, migration record, baseline and release workflow.'
+            echo 'SQL required: Applied and verified (shared, applied 2026-12-08 before promotion).'
+            echo 'Validation: Per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.'
             echo
             cat release/checksums.txt
           } > "$MANIFEST"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-07-v01: record package validation'
+          git commit -m 'Production 2026-12-08-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
@@ -287,7 +289,7 @@ jobs:
           CHECK_DIR="$(mktemp -d)"
           for attempt in $(seq 1 30); do
             MATCH=true
-            for FILE in src/features/owner/inventory-value-overview.js src/features/owner/card-owner-category.js src/features/owner/ebay-messages.js src/features/owner/invoice-export.js src/features/owner/invoice-pdf.js src/features/owner/invoice.js src/features/owner/dashboard.js src/features/owner/tools.js assets/shop-logo.png assets/about-buying.css assets/instagram-contact.svg assets/messenger-contact.svg assets/ebay-post-generator.svg assets/facebook-post-generator.svg assets/carousell-post-generator.png src/features/inventory/page-shell.js src/app/routing.js index.html reviews/index.html sitemap.xml collections/one-piece-carddass-hyper-battle/index.html src/main.js src/app/register-features.js assets/sold-download-ribbon.png src/features/inventory/page.js src/features/inventory/pagination.js src/features/social/posts-ebay-link.js src/features/owner/forms.js src/features/owner/editor.js src/services/auth.js src/features/cards/details.js src/app/startup.js src/app/initialize.js src/services/catalogue.js src/features/media/images.js src/features/core/utilities.js src/features/social/posts.js src/features/social/posts-giveaway.js src/features/social/posts-marketplace.js src/features/social/posts-facebook-ebay.js src/features/social/posts-card-list.js src/features/content/information.js src/features/owner/card-scanner.js src/features/owner/add.js src/styles/01-foundation.css src/styles/02-components.css; do
+            for FILE in src/features/owner/inventory-value-overview.js src/features/owner/card-owner-category.js src/features/owner/ebay-messages.js src/features/owner/ebay-banlist.js src/features/owner/invoice-export.js src/features/owner/invoice-pdf.js src/features/owner/invoice.js src/features/owner/dashboard.js src/features/owner/tools.js src/features/owner/image-maintenance.js src/features/owner/bulk-status.js assets/shop-logo.png assets/about-buying.css assets/instagram-contact.svg assets/messenger-contact.svg assets/ebay-post-generator.svg assets/facebook-post-generator.svg assets/carousell-post-generator.png src/features/inventory/page-shell.js src/app/routing.js index.html reviews/index.html sitemap.xml collections/one-piece-carddass-hyper-battle/index.html src/main.js src/app/register-features.js assets/sold-download-ribbon.png src/features/inventory/page.js src/features/inventory/pagination.js src/features/social/posts-ebay-link.js src/features/owner/forms.js src/features/owner/editor.js src/services/auth.js src/features/cards/details.js src/app/startup.js src/app/initialize.js src/services/catalogue.js src/features/media/images.js src/features/core/utilities.js src/features/social/posts.js src/features/social/posts-giveaway.js src/features/social/posts-marketplace.js src/features/social/posts-facebook-ebay.js src/features/social/posts-card-list.js src/features/content/information.js src/features/owner/card-scanner.js src/features/owner/add.js src/styles/01-foundation.css src/styles/02-components.css; do
               if ! curl -fsSL --max-time 10 "$BASE/$FILE?release=$GITHUB_SHA" -o "$CHECK_DIR/file" || ! cmp -s "$FILE" "$CHECK_DIR/file"; then
                 MATCH=false
                 break

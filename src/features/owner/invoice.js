@@ -126,9 +126,12 @@ export function renderInvoiceGenerator(appContext) {
 
   appContext.view.innerHTML = `
     <div class="inventory-tools-page">
-      <div class="eyebrow">Owner Tools</div>
-      <h2>Invoice Generator</h2>
-      ${appContext.inventoryToolsSwitcher("invoices", "invoice")}
+      <div class="page-head"><div>
+        <div class="eyebrow">Inventory Tools · Records</div>
+        <h2>Invoice Generator</h2>
+        <p>Create a printable invoice and keep saved PDFs with the other records.</p>
+      </div></div>
+      ${typeof appContext.inventoryToolsFrame==="function" ? appContext.inventoryToolsFrame("invoices", "invoice") : appContext.inventoryToolsSwitcher("invoices", "invoice")}
       <div class="invoice-workspace">
         <style>
           .invoice-workspace {
@@ -337,6 +340,7 @@ export function renderInvoiceGenerator(appContext) {
         </section>
       </div>
     </div>`;
+  appContext.refreshOwnerReservedAgeUI?.(false);
 
   const form = appContext.$("ownerInvoiceForm");
   const status = form.querySelector("[data-invoice-status]");
