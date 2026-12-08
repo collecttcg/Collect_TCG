@@ -1,0 +1,14 @@
+Version: 2026-12-08-v01
+Previous Production: 2026-12-07-v01
+Development promoted from: 2026-12-08-v03 (source 251cc6d84b8da097885392260d11102178689af0).
+Purpose: Inventory Tools four-group layout, Owner Overview on every tool card, Records Buyer Messages redirect, and per-photo watermark style.
+Source commit: a9db20fa540cfd6867d37fb076461982d5cc4187
+Full ZIP: Collect-TCG-Production-2026-12-08-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-07-v01-to-2026-12-08-v01-patch.zip
+Changed files: Inventory Tools, Owner Overview, eBay Messages redirect, image watermark save and reload, cache references, migration record, baseline and release workflow.
+SQL required: Applied and verified (shared, applied 2026-12-08 before promotion).
+Validation: Per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.
+
+21ae1e04bd47b0c5ff28e7301da0e4f664c594ab2a18f7edc9022de1caf5075e  release/Collect-TCG-Production-2026-12-08-v01-full.zip
+bdf4f595d99d75b571e2228afde0eaa8a2bf3f2f0f1315530576e49071a41d9f  release/Collect-TCG-Production-2026-12-07-v01-to-2026-12-08-v01-patch.zip
