@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-10-v03 · Remove shopping Compare
+
+Retires the card tile Compare control, selection tray, comparison modal, keyboard handlers and selection state across desktop and mobile. Favorites, card details and image export grade/condition labels are retained. No SQL required. Replaces 2026-12-10-v02. Promoted from validated Dev 2026-12-10-v03 at 34ccdd7d4bf6d250a0f2b463b4faa0fc87fc8a25.
+
 ## Production 2026-12-10-v02 · Owner Insights redesign
 
 Promotes validated Dev 2026-12-10-v02 at `5ddc6e5b3fbe565c7f094d29b91851d01979c804` over Production 2026-12-10-v01. The Owner overview shows website visits, qualified card views, favorites added, contact actions, and the five latest viewed cards. More cards and detailed reports expand on demand. Existing filters and Owner access controls are retained. No SQL required. The release workflow checks desktop/mobile fixtures, package integrity, deployed assets and rollback.
