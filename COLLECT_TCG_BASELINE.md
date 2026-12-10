@@ -3,11 +3,11 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `70fb9963e30de8ace3bf508eda9d42429eaf3e53`.
-- Production latest non-baseline commit: `c03f1e19199e5ce82b436fd531d45add1ab4fb24`.
-- Production rollback ref: `35f94a0e6bdacff959c31c661c563fffb11226da`.
-- Latest local release manifest: [`2026-12-10-v02`](release-manifests/2026-12-10-v02.txt) from `c8d06a26184286a781f9326d899ad3eeed051929`.
-- Latest local change: `c03f1e19199e5ce82b436fd531d45add1ab4fb24` · Production 2026-12-10-v03: retire card comparison.
+- Development latest non-baseline commit: `6d1f929534f6c295458219dc41e2d261b29561f8`.
+- Production latest non-baseline commit: `a30734eda8dcd1ef24c3fcf3e9485bb6afc1efd1`.
+- Production rollback ref: `a30734eda8dcd1ef24c3fcf3e9485bb6afc1efd1`.
+- Latest local release manifest: [`2026-12-10-v03`](release-manifests/2026-12-10-v03.txt) from `9c2f63a8a675f1e0ebc525c69f35e2e3c6676cc7`.
+- Latest local change: `a30734eda8dcd1ef24c3fcf3e9485bb6afc1efd1` · Production 2026-12-10-v03: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
