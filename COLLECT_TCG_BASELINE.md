@@ -3,11 +3,11 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `dece5c014ce5ea41bc93a91840717483563fb27f`.
-- Production latest non-baseline commit: `8cf813a7a0f4f87ba3124b7ebab8de6df53918d4`.
-- Production rollback ref: `951c19cff1d1bedf985f40a529fc2b09a4f8009a`.
-- Latest local release manifest: [`2026-12-10-v01`](release-manifests/2026-12-10-v01.txt) from `21fbae5ebafbf0c531e034bfca9e982397ea3e39`.
-- Latest local change: `8cf813a7a0f4f87ba3124b7ebab8de6df53918d4` · Production 2026-12-10-v02: promote the Owner Insights redesign.
+- Development latest non-baseline commit: `70fb9963e30de8ace3bf508eda9d42429eaf3e53`.
+- Production latest non-baseline commit: `c03f1e19199e5ce82b436fd531d45add1ab4fb24`.
+- Production rollback ref: `35f94a0e6bdacff959c31c661c563fffb11226da`.
+- Latest local release manifest: [`2026-12-10-v02`](release-manifests/2026-12-10-v02.txt) from `c8d06a26184286a781f9326d899ad3eeed051929`.
+- Latest local change: `c03f1e19199e5ce82b436fd531d45add1ab4fb24` · Production 2026-12-10-v03: retire card comparison.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
