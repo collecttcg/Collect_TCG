@@ -1,0 +1,14 @@
+Version: 2026-12-10-v02
+Previous Production: 2026-12-10-v01
+Development promoted from: 2026-12-10-v02 (source 5ddc6e5b3fbe565c7f094d29b91851d01979c804).
+Purpose: Show four summary figures and recently viewed cards with detailed reports on demand.
+Source commit: c8d06a26184286a781f9326d899ad3eeed051929
+Full ZIP: Collect-TCG-Production-2026-12-10-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-10-v01-to-2026-12-10-v02-patch.zip
+Changed files: Insights page, dashboard, stylesheet, browser fixture, cache references, baseline and release workflow.
+SQL required: None.
+Validation: Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.
+
+15dcc9a7d407174182db86e49fdb4e06b0a15ad424518b2019a0af9fc602a6f6  release/Collect-TCG-Production-2026-12-10-v02-full.zip
+ccae003465d1db3d539c571b7be4220cb3516774b8a50356d7dd3f5354e692ce  release/Collect-TCG-Production-2026-12-10-v01-to-2026-12-10-v02-patch.zip
