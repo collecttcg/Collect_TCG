@@ -1,0 +1,14 @@
+Version: 2026-12-10-v01
+Previous Production: 2026-12-08-v01
+Development promoted from: 2026-12-10-v01 (source a6b5d8f86c41385c1653eebad9c3c900f2aa61e8).
+Purpose: Offer close-up photos or video to help buyers assess condition.
+Source commit: 21fbae5ebafbf0c531e034bfca9e982397ea3e39
+Full ZIP: Collect-TCG-Production-2026-12-10-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-08-v01-to-2026-12-10-v01-patch.zip
+Changed files: Marketplace description, cache references, generator checks, baseline and release workflow.
+SQL required: None.
+Validation: Raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.
+
+642635e33c9487560b7317e04002f29020f93eb220d14b203e387d554530c74a  release/Collect-TCG-Production-2026-12-10-v01-full.zip
+068e118650d012bf97d03ae54bff1aae7fef3742df368c070249fa132bf04f19  release/Collect-TCG-Production-2026-12-08-v01-to-2026-12-10-v01-patch.zip
