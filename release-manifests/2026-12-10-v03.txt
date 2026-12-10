@@ -1,0 +1,14 @@
+Version: 2026-12-10-v03
+Previous Production: 2026-12-10-v02
+Development promoted from: 2026-12-10-v03 (source 34ccdd7d4bf6d250a0f2b463b4faa0fc87fc8a25).
+Purpose: Remove the shopping Compare feature across desktop and mobile.
+Source commit: 9c2f63a8a675f1e0ebc525c69f35e2e3c6676cc7
+Full ZIP: Collect-TCG-Production-2026-12-10-v03-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-10-v02-to-2026-12-10-v03-patch.zip
+Changed files: Card tiles, Compare module removal, card details, pricing, related cards, inventory, catalogue, theme, entry points, release checks and baseline.
+SQL required: None.
+Validation: Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.
+
+dca4eab08c04d8a827a46a49a1dcb025b68e41c28b53fa60749da17d6f259db2  release/Collect-TCG-Production-2026-12-10-v03-full.zip
+c0bc08a9ab215a1007cda25ce0595f6f29b2450a8a14b18bbd091ac55c65aed0  release/Collect-TCG-Production-2026-12-10-v02-to-2026-12-10-v03-patch.zip
