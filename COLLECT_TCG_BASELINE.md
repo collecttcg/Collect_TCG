@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-10-v02 · Owner Insights redesign
+
+Promotes validated Dev 2026-12-10-v02 at `5ddc6e5b3fbe565c7f094d29b91851d01979c804` over Production 2026-12-10-v01. The Owner overview shows website visits, qualified card views, favorites added, contact actions, and the five latest viewed cards. More cards and detailed reports expand on demand. Existing filters and Owner access controls are retained. No SQL required. The release workflow checks desktop/mobile fixtures, package integrity, deployed assets and rollback.
+
 ## Production 2026-12-10-v01 · eBay condition requests
 
 Promotes Dev 2026-12-10-v01 at `a6b5d8f86c41385c1653eebad9c3c900f2aa61e8` over Production 2026-12-08-v01. Generated eBay Item Details invite buyers to request close-up photos or a short video of a specific area to assess condition before buying. No SQL required. The release workflow checks package integrity, deployed files and the rollback reference.
