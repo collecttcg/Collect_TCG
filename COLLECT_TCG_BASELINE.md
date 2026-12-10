@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-10-v01 · eBay condition requests
+
+Promotes Dev 2026-12-10-v01 at `a6b5d8f86c41385c1653eebad9c3c900f2aa61e8` over Production 2026-12-08-v01. Generated eBay Item Details invite buyers to request close-up photos or a short video of a specific area to assess condition before buying. No SQL required. The release workflow checks package integrity, deployed files and the rollback reference.
+
 ## Production 2026-12-08-v01 · Inventory Tools and per-photo watermark
 
 Promotes Development 2026-12-08-v03 at `251cc6d84b8da097885392260d11102178689af0` over Production 2026-12-07-v01. Inventory Tools keeps the existing tools in four groups, hides zero-count alerts, and leaves Storage behind Settings. The Owner Overview stays above the tool cards on Bulk Edit, Data Quality, eBay, Records, invoices, unassigned owners and Settings. The Records Buyer Messages tab is removed. `#/inventory-tools?mode=activity&sub=buyer-messages` opens eBay Messages. Each listing photo keeps CTA + QR only or Logo + CTA + QR on `card_image_variants.watermark_style`. Original clears it. A null style stays Watermarked and is not rewritten as the corner-logo style. Rotate, PSA privacy, banner move and bulk reapply use the saved or chosen style.

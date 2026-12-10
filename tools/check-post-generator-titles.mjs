@@ -36,3 +36,10 @@ assert.match(a.buildFbCardListPost([card],{...prefs,postFormat:'drop'}),/^ONE PI
 const posts=fs.readFileSync(new URL('../src/features/social/posts.js',import.meta.url),'utf8');
 assert.ok(posts.includes('appContext.fbGameLabel(selectedCard)} COLLECTION SHOWCASE【NFS】'));
 console.log('Production Post Generator title checks passed, including WTS-first Generate Post Details, restored Card List order and retained Game-first Card Drop.');
+
+for (const format of ['Raw', 'Graded', 'Sealed']) {
+  const details = a.ebayListingDescription({...card, format}).split('[ITEM DETAILS]')[1].split('[NEGOTIATION]')[0];
+  assert.match(details, /concerned about scratches, wear, or other damage/);
+  assert.match(details, /close-up photos or a short video where possible so you can judge the condition for yourself before buying/);
+}
+assert.equal(a.ebayListingDescription(null), '');
