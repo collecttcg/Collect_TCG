@@ -3,11 +3,11 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `ef0503f7ec666e98cfa2b75bad1fd8ae24d11d0b`.
-- Production latest non-baseline commit: `f9f90b1e0efcdc08a33c78056a800dd24e760b3e`.
-- Production rollback ref: `a30734eda8dcd1ef24c3fcf3e9485bb6afc1efd1`.
-- Latest local release manifest: [`2026-12-10-v03`](release-manifests/2026-12-10-v03.txt) from `9c2f63a8a675f1e0ebc525c69f35e2e3c6676cc7`.
-- Latest local change: `f9f90b1e0efcdc08a33c78056a800dd24e760b3e` · Production 2026-12-12-v01: promote validated Reviews connection status fix.
+- Development latest non-baseline commit: `e88b4a80eca0e3b41ffd3d5435c569a1b9c3ce59`.
+- Production latest non-baseline commit: `c1ce05f407e18dab8e187c98fec6946ba801b34f`.
+- Production rollback ref: `1bc250b26efbba16c9f4b211868b3e0527ac4aed`.
+- Latest local release manifest: [`2026-12-12-v01`](release-manifests/2026-12-12-v01.txt) from `fd2cfca94f054e0113d75f4261fb6f1f02b000fa`.
+- Latest local change: `c1ce05f407e18dab8e187c98fec6946ba801b34f` · Production 2026-12-13-v01: promote standard listing grid and retire compact toggle.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
