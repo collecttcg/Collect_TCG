@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-13-v01 · Listing grid
+
+Promotes Dev 2026-12-13-v01 (d4f2639ce2bb942a05ae170556c4d1d273e3d83a, validated in 49001373450) over 2026-12-12-v01. Removed the shared Compact View / Grid View toggle and obsolete layout handlers. Old preferences are ignored. The standard grid, responsive mobile styling and Production Hidden Listings owner filter remain. No SQL or backend change. Previous rollback 1bc250b2. See release workflow for validation and deployment.
+
 ## Production 2026-12-12-v01 · Reviews connection status
 
 Promotes Dev 2026-12-12-v01 (75d6cbd866d1c5e3aef9454ebf07c2b5b5293886, validated by run 48986405620) over 2026-12-10-v03. A rejected owner status request gets one session refresh attempt. Failed or incomplete checks no longer display five disconnected accounts. Production OAuth return path, daily schedule and encrypted grants are unchanged. No SQL or backend changes. Prior rollback a30734ed. [Production validation](https://github.com/collecttcg/Collect_TCG/actions/runs/48986946389) passed, including synthetic Chromium checks at 390px and 1280px, owner isolation, both ZIP integrity checks and deployed file comparisons. [Pages deployment](https://github.com/collecttcg/Collect_TCG/actions/runs/48987057469) succeeded. Verified production-last-known-good at 1bc250b2. Native Safari and live owner sessions were not tested.

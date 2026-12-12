@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-12-v01 — Check eBay connection status.
+# 2026-12-13-v01 — Remove listing view toggle.
 on:
   workflow_dispatch:
   push:
@@ -229,9 +229,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-12-v01
-          PREVIOUS_VERSION: 2026-12-10-v03
-          PREVIOUS_COMMIT: 9c2f63a8a675f1e0ebc525c69f35e2e3c6676cc7
+          RELEASE_VERSION: 2026-12-13-v01
+          PREVIOUS_VERSION: 2026-12-12-v01
+          PREVIOUS_COMMIT: fd2cfca94f054e0113d75f4261fb6f1f02b000fa
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -248,10 +248,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-12-v01-packages
+          name: Collect-TCG-Production-2026-12-13-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-12-v01-full.zip
-            release/Collect-TCG-Production-2026-12-10-v03-to-2026-12-12-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-13-v01-full.zip
+            release/Collect-TCG-Production-2026-12-12-v01-to-2026-12-13-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -259,19 +259,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-12-v01.txt'
+          MANIFEST='release-manifests/2026-12-13-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-12-v01'
-            echo 'Previous Production: 2026-12-10-v03'
-            echo 'Development promoted from: 2026-12-12-v01 (source 75d6cbd866d1c5e3aef9454ebf07c2b5b5293886).'
-            echo 'Purpose: Prevent failed owner checks from reporting disconnected eBay accounts.'
+            echo 'Version: 2026-12-13-v01'
+            echo 'Previous Production: 2026-12-12-v01'
+            echo 'Development promoted from: 2026-12-13-v01 (source d4f2639ce2bb942a05ae170556c4d1d273e3d83a).'
+            echo 'Purpose: Remove the shared listing layout toggle and ignore saved compact preferences.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-12-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-10-v03-to-2026-12-12-v01-patch.zip'
-            echo 'Changed files: Reviews, cache entry points, connection browser test, Production workflow and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-13-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-12-v01-to-2026-12-13-v01-patch.zip'
+            echo 'Changed files: Inventory shell and controller, pricing preferences, cache entry points, Inventory browser fixture, Production workflow and baseline.'
             echo 'SQL required: None.'
-            echo 'Validation: Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.'
             echo
             cat release/checksums.txt
@@ -279,7 +279,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-12-v01: record package validation'
+          git commit -m 'Production 2026-12-13-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
