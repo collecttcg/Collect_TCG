@@ -14,7 +14,7 @@ This section records GitHub state. The release manifest and workflow results det
 
 ## Production 2026-12-12-v01 · Reviews connection status
 
-Promotes Dev 2026-12-12-v01 (75d6cbd866d1c5e3aef9454ebf07c2b5b5293886, validated by run 48986405620) over 2026-12-10-v03. A rejected owner status request gets one session refresh attempt. Failed or incomplete checks no longer display five disconnected accounts. Production OAuth return path, daily schedule and encrypted grants are unchanged. No SQL or backend changes. Prior rollback a30734ed. See the release manifest and deployment workflow for validation status.
+Promotes Dev 2026-12-12-v01 (75d6cbd866d1c5e3aef9454ebf07c2b5b5293886, validated by run 48986405620) over 2026-12-10-v03. A rejected owner status request gets one session refresh attempt. Failed or incomplete checks no longer display five disconnected accounts. Production OAuth return path, daily schedule and encrypted grants are unchanged. No SQL or backend changes. Prior rollback a30734ed. [Production validation](https://github.com/collecttcg/Collect_TCG/actions/runs/48986946389) passed, including synthetic Chromium checks at 390px and 1280px, owner isolation, both ZIP integrity checks and deployed file comparisons. [Pages deployment](https://github.com/collecttcg/Collect_TCG/actions/runs/48987057469) succeeded. Verified production-last-known-good at 1bc250b2. Native Safari and live owner sessions were not tested.
 
 ## Production 2026-12-10-v03 · Remove shopping Compare
 
