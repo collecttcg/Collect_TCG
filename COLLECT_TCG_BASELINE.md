@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-12-v01 · Reviews connection status
+
+Promotes Dev 2026-12-12-v01 (75d6cbd866d1c5e3aef9454ebf07c2b5b5293886, validated by run 48986405620) over 2026-12-10-v03. A rejected owner status request gets one session refresh attempt. Failed or incomplete checks no longer display five disconnected accounts. Production OAuth return path, daily schedule and encrypted grants are unchanged. No SQL or backend changes. Prior rollback a30734ed. See the release manifest and deployment workflow for validation status.
+
 ## Production 2026-12-10-v03 · Remove shopping Compare
 
 Retires the card tile Compare control, selection tray, comparison modal, keyboard handlers and selection state across desktop and mobile. Favorites, card details and image export grade/condition labels are retained. No SQL required. Replaces 2026-12-10-v02. Promoted from validated Dev 2026-12-10-v03 at 34ccdd7d4bf6d250a0f2b463b4faa0fc87fc8a25.
