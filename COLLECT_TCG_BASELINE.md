@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `e88b4a80eca0e3b41ffd3d5435c569a1b9c3ce59`.
-- Production latest non-baseline commit: `c1ce05f407e18dab8e187c98fec6946ba801b34f`.
-- Production rollback ref: `1bc250b26efbba16c9f4b211868b3e0527ac4aed`.
-- Latest local release manifest: [`2026-12-12-v01`](release-manifests/2026-12-12-v01.txt) from `fd2cfca94f054e0113d75f4261fb6f1f02b000fa`.
-- Latest local change: `c1ce05f407e18dab8e187c98fec6946ba801b34f` · Production 2026-12-13-v01: promote standard listing grid and retire compact toggle.
+- Production latest non-baseline commit: `01859239e10483027298cd0089c352144f03d6cb`.
+- Production rollback ref: `01859239e10483027298cd0089c352144f03d6cb`.
+- Latest local release manifest: [`2026-12-13-v01`](release-manifests/2026-12-13-v01.txt) from `8b5a2c032f6d43923fb6aa11d3664e23fe7a2d9d`.
+- Latest local change: `01859239e10483027298cd0089c352144f03d6cb` · Production 2026-12-13-v01: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
