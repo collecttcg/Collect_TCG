@@ -1,0 +1,14 @@
+Version: 2026-12-13-v01
+Previous Production: 2026-12-12-v01
+Development promoted from: 2026-12-13-v01 (source d4f2639ce2bb942a05ae170556c4d1d273e3d83a).
+Purpose: Remove the shared listing layout toggle and ignore saved compact preferences.
+Source commit: 8b5a2c032f6d43923fb6aa11d3664e23fe7a2d9d
+Full ZIP: Collect-TCG-Production-2026-12-13-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-12-v01-to-2026-12-13-v01-patch.zip
+Changed files: Inventory shell and controller, pricing preferences, cache entry points, Inventory browser fixture, Production workflow and baseline.
+SQL required: None.
+Validation: Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.
+
+5ed1dc5817dda7b30d8605eada2dab11a32648ace2080cdf0461ffaa2b9c9869  release/Collect-TCG-Production-2026-12-13-v01-full.zip
+0e882f6937b6f8aa806cfb3669054dbef7b274d64e5798a8c7e5f30ecf80bd84  release/Collect-TCG-Production-2026-12-12-v01-to-2026-12-13-v01-patch.zip
