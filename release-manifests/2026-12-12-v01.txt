@@ -1,0 +1,14 @@
+Version: 2026-12-12-v01
+Previous Production: 2026-12-10-v03
+Development promoted from: 2026-12-12-v01 (source 75d6cbd866d1c5e3aef9454ebf07c2b5b5293886).
+Purpose: Prevent failed owner checks from reporting disconnected eBay accounts.
+Source commit: fd2cfca94f054e0113d75f4261fb6f1f02b000fa
+Full ZIP: Collect-TCG-Production-2026-12-12-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-10-v03-to-2026-12-12-v01-patch.zip
+Changed files: Reviews, cache entry points, connection browser test, Production workflow and baseline.
+SQL required: None.
+Validation: Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.
+
+5ae94889d1fb7b18386df1d31e0b2ded8ef145561ed42250d1450a40d449c0cf  release/Collect-TCG-Production-2026-12-12-v01-full.zip
+06dbca7cdf7ee2bb00f4f8726bac243940811a762f5accd784a47104a5c9df19  release/Collect-TCG-Production-2026-12-10-v03-to-2026-12-12-v01-patch.zip
