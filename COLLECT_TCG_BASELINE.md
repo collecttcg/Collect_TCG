@@ -14,7 +14,7 @@ This section records GitHub state. The release manifest and workflow results det
 
 ## Production 2026-12-14-v01 · Mobile eBay purchase action
 
-Promotes Dev 2026-12-14-v01 (28739dd666b3e5245721bc94fecf9b96ec6382a3, validated by 49242823114) over 2026-12-13-v01. The mobile purchase bar mirrors the current available card's inline eBay link beside Contact to Buy. Unlinked cards keep the existing layout. Desktop actions remain unchanged. No SQL or backend changes. Prior rollback 01859239. See release workflow for verification.
+Promotes Dev 2026-12-14-v01 (28739dd666b3e5245721bc94fecf9b96ec6382a3, validated by 49242823114) over 2026-12-13-v01. The mobile purchase bar mirrors the current available card's inline eBay link beside Contact to Buy. Unlinked cards keep the existing layout. Desktop actions remain unchanged. No SQL or backend changes. Prior rollback 01859239. [Production validation](https://github.com/collecttcg/Collect_TCG/actions/runs/49243421420) passed, including synthetic Chromium at 320, 390, 430 and 1280px, contact sheet, link removal on next unlinked card, both ZIP integrity checks and deployed file comparisons. [Pages deployed](https://github.com/collecttcg/Collect_TCG/actions/runs/49243579895) and production-last-known-good advanced to 8a0203a6. Native Safari, external eBay navigation and live owner sessions were not exercised.
 
 ## Production 2026-12-13-v01 · Listing grid
 
