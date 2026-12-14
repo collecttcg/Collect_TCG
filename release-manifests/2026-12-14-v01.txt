@@ -1,0 +1,14 @@
+Version: 2026-12-14-v01
+Previous Production: 2026-12-13-v01
+Development promoted from: 2026-12-14-v01 (source 28739dd666b3e5245721bc94fecf9b96ec6382a3).
+Purpose: Show View on eBay beside Contact to Buy on eligible mobile listings.
+Source commit: a11d5a148fb174b35a88d683ecbe4764212d8304
+Full ZIP: Collect-TCG-Production-2026-12-14-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-13-v01-to-2026-12-14-v01-patch.zip
+Changed files: Mobile purchase bar, CSS, HTML and module entry points, browser fixture, Production workflow and baseline.
+SQL required: None.
+Validation: Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.
+
+f1df0003d2be1ecf5798a782c664811dce8fe1724a860d0787b0777044cc79b9  release/Collect-TCG-Production-2026-12-14-v01-full.zip
+3595d28cf7b01e0e9ec6548f859894ee1a2ce352795e5e5a8846ddb3858553f6  release/Collect-TCG-Production-2026-12-13-v01-to-2026-12-14-v01-patch.zip
