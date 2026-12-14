@@ -3,11 +3,11 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `47d3f8156d7736254718c02531d12c19a5afd95f`.
-- Production latest non-baseline commit: `c105a55803f7cf1b026871436976b144f13ead16`.
+- Development latest non-baseline commit: `aa506ee3d00c29e0bc5f40706666a64962357a31`.
+- Production latest non-baseline commit: `23d2167cc21fbee8ab4597c98f7ca115a38a62c9`.
 - Production rollback ref: `01859239e10483027298cd0089c352144f03d6cb`.
 - Latest local release manifest: [`2026-12-13-v01`](release-manifests/2026-12-13-v01.txt) from `8b5a2c032f6d43923fb6aa11d3664e23fe7a2d9d`.
-- Latest local change: `c105a55803f7cf1b026871436976b144f13ead16` · chore: refresh Production SEO card pages [skip ci].
+- Latest local change: `23d2167cc21fbee8ab4597c98f7ca115a38a62c9` · Production 2026-12-14-v01: promote mobile eBay purchase action.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
