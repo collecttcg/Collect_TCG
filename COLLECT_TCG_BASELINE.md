@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-14-v01 · Mobile eBay purchase action
+
+Promotes Dev 2026-12-14-v01 (28739dd666b3e5245721bc94fecf9b96ec6382a3, validated by 49242823114) over 2026-12-13-v01. The mobile purchase bar mirrors the current available card's inline eBay link beside Contact to Buy. Unlinked cards keep the existing layout. Desktop actions remain unchanged. No SQL or backend changes. Prior rollback 01859239. See release workflow for verification.
+
 ## Production 2026-12-13-v01 · Listing grid
 
 Promotes Dev 2026-12-13-v01 (d4f2639ce2bb942a05ae170556c4d1d273e3d83a, validated in 49001373450) over 2026-12-12-v01. Removed the shared Compact View / Grid View toggle and obsolete layout handlers. Old preferences are ignored. The standard grid, responsive mobile styling and Production Hidden Listings owner filter remain. No SQL or backend change. Previous rollback 1bc250b2. [Production release](https://github.com/collecttcg/Collect_TCG/actions/runs/49001849770) passed including Chromium at 390px and 1280px with a saved compact preference, owner isolation, both ZIP integrity checks and deployed file comparisons. [Pages deployed](https://github.com/collecttcg/Collect_TCG/actions/runs/49001941613) and production-last-known-good advanced to 01859239. Native Safari and live owner sessions were not tested.

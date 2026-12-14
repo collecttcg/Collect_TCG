@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-13-v01 — Remove listing view toggle.
+# 2026-12-14-v01 — Mobile eBay purchase action.
 on:
   workflow_dispatch:
   push:
@@ -229,9 +229,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-13-v01
-          PREVIOUS_VERSION: 2026-12-12-v01
-          PREVIOUS_COMMIT: fd2cfca94f054e0113d75f4261fb6f1f02b000fa
+          RELEASE_VERSION: 2026-12-14-v01
+          PREVIOUS_VERSION: 2026-12-13-v01
+          PREVIOUS_COMMIT: 8b5a2c032f6d43923fb6aa11d3664e23fe7a2d9d
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -248,10 +248,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-13-v01-packages
+          name: Collect-TCG-Production-2026-12-14-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-13-v01-full.zip
-            release/Collect-TCG-Production-2026-12-12-v01-to-2026-12-13-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-14-v01-full.zip
+            release/Collect-TCG-Production-2026-12-13-v01-to-2026-12-14-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -259,19 +259,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-13-v01.txt'
+          MANIFEST='release-manifests/2026-12-14-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-13-v01'
-            echo 'Previous Production: 2026-12-12-v01'
-            echo 'Development promoted from: 2026-12-13-v01 (source d4f2639ce2bb942a05ae170556c4d1d273e3d83a).'
-            echo 'Purpose: Remove the shared listing layout toggle and ignore saved compact preferences.'
+            echo 'Version: 2026-12-14-v01'
+            echo 'Previous Production: 2026-12-13-v01'
+            echo 'Development promoted from: 2026-12-14-v01 (source 28739dd666b3e5245721bc94fecf9b96ec6382a3).'
+            echo 'Purpose: Show View on eBay beside Contact to Buy on eligible mobile listings.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-13-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-12-v01-to-2026-12-13-v01-patch.zip'
-            echo 'Changed files: Inventory shell and controller, pricing preferences, cache entry points, Inventory browser fixture, Production workflow and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-14-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-13-v01-to-2026-12-14-v01-patch.zip'
+            echo 'Changed files: Mobile purchase bar, CSS, HTML and module entry points, browser fixture, Production workflow and baseline.'
             echo 'SQL required: None.'
-            echo 'Validation: Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and live owner sessions were not exercised. SQL was not run by this release.'
             echo
             cat release/checksums.txt
@@ -279,7 +279,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-13-v01: record package validation'
+          git commit -m 'Production 2026-12-14-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
@@ -291,7 +291,7 @@ jobs:
           CHECK_DIR="$(mktemp -d)"
           for attempt in $(seq 1 30); do
             MATCH=true
-            for FILE in src/features/content/reviews.js src/features/cards/tiles.js src/features/cards/pricing.js src/features/cards/related.js src/app/theme.js src/features/owner/insights.js src/features/owner/insights-dashboard.js src/styles/27-insights-dashboard.css src/features/owner/inventory-value-overview.js src/features/owner/card-owner-category.js src/features/owner/ebay-messages.js src/features/owner/ebay-banlist.js src/features/owner/invoice-export.js src/features/owner/invoice-pdf.js src/features/owner/invoice.js src/features/owner/dashboard.js src/features/owner/tools.js src/features/owner/image-maintenance.js src/features/owner/bulk-status.js assets/shop-logo.png assets/about-buying.css assets/instagram-contact.svg assets/messenger-contact.svg assets/ebay-post-generator.svg assets/facebook-post-generator.svg assets/carousell-post-generator.png src/features/inventory/page-shell.js src/app/routing.js index.html reviews/index.html sitemap.xml collections/one-piece-carddass-hyper-battle/index.html src/main.js src/app/register-features.js assets/sold-download-ribbon.png src/features/inventory/page.js src/features/inventory/pagination.js src/features/social/posts-ebay-link.js src/features/owner/forms.js src/features/owner/editor.js src/services/auth.js src/features/cards/details.js src/app/startup.js src/app/initialize.js src/services/catalogue.js src/features/media/images.js src/features/core/utilities.js src/features/social/posts.js src/features/social/posts-giveaway.js src/features/social/posts-marketplace.js src/features/social/posts-facebook-ebay.js src/features/social/posts-card-list.js src/features/content/information.js src/features/owner/card-scanner.js src/features/owner/add.js src/styles/01-foundation.css src/styles/02-components.css; do
+            for FILE in src/ui/enhancement-2.js src/features/content/reviews.js src/features/cards/tiles.js src/features/cards/pricing.js src/features/cards/related.js src/app/theme.js src/features/owner/insights.js src/features/owner/insights-dashboard.js src/styles/27-insights-dashboard.css src/features/owner/inventory-value-overview.js src/features/owner/card-owner-category.js src/features/owner/ebay-messages.js src/features/owner/ebay-banlist.js src/features/owner/invoice-export.js src/features/owner/invoice-pdf.js src/features/owner/invoice.js src/features/owner/dashboard.js src/features/owner/tools.js src/features/owner/image-maintenance.js src/features/owner/bulk-status.js assets/shop-logo.png assets/about-buying.css assets/instagram-contact.svg assets/messenger-contact.svg assets/ebay-post-generator.svg assets/facebook-post-generator.svg assets/carousell-post-generator.png src/features/inventory/page-shell.js src/app/routing.js index.html reviews/index.html sitemap.xml collections/one-piece-carddass-hyper-battle/index.html src/main.js src/app/register-features.js assets/sold-download-ribbon.png src/features/inventory/page.js src/features/inventory/pagination.js src/features/social/posts-ebay-link.js src/features/owner/forms.js src/features/owner/editor.js src/services/auth.js src/features/cards/details.js src/app/startup.js src/app/initialize.js src/services/catalogue.js src/features/media/images.js src/features/core/utilities.js src/features/social/posts.js src/features/social/posts-giveaway.js src/features/social/posts-marketplace.js src/features/social/posts-facebook-ebay.js src/features/social/posts-card-list.js src/features/content/information.js src/features/owner/card-scanner.js src/features/owner/add.js src/styles/01-foundation.css src/styles/02-components.css; do
               if ! curl -fsSL --max-time 10 "$BASE/$FILE?release=$GITHUB_SHA" -o "$CHECK_DIR/file" || ! cmp -s "$FILE" "$CHECK_DIR/file"; then
                 MATCH=false
                 break
