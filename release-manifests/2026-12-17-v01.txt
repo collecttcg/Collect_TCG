@@ -1,0 +1,14 @@
+Version: 2026-12-17-v01
+Previous Production: 2026-12-14-v01
+Development promoted from: 2026-12-17-v01 (source a3e2e340a44eb7d9f3b02f8a671f169aa69ccb6d, merge 0f5cddfbaedfafa2a2bb7b47025ee4aee133ea58).
+Purpose: eBay listing image downloads use each photo stored original and omit the separate inventory QR image.
+Source commit: 9e4fd773887694faae2ce87be9daaeee879c554a
+Full ZIP: Collect-TCG-Production-2026-12-17-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-14-v01-to-2026-12-17-v01-patch.zip
+Changed files: eBay listing ZIP helper, shared single-card ZIP option, variant read error option, cache references, regression fixture, Production workflow and baseline.
+SQL required: None.
+Validation: eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: The eBay ZIP fixture uses stored original and watermarked URLs without an owner browser session. Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and a live owner click were not exercised. Website display photos are unchanged. SQL was not run by this release.
+
+2e0f33fcacf0be77cf46b8137e4dcab1c57b1a362f52b0714168e200d169abd5  release/Collect-TCG-Production-2026-12-17-v01-full.zip
+af8438aac11c10bc5f659c2382a6c5120efc7d36ad9aaa6b4c2338986d6c385f  release/Collect-TCG-Production-2026-12-14-v01-to-2026-12-17-v01-patch.zip
