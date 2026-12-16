@@ -12,6 +12,12 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-17-v01 · eBay listing photos download as originals
+
+Promotes Dev 2026-12-17-v01 (`a3e2e340a44eb7d9f3b02f8a671f169aa69ccb6d`, merge `0f5cddfbaedfafa2a2bb7b47025ee4aee133ea58`, Dev main `9274a835e05b0d31802556ef4bfe61c342131dc4`, [Dev release](https://github.com/collecttcg/Collect_TCG_Dev/actions/runs/49842143098)) over Production 2026-12-14-v01. On the eBay Listing generator, Download Images (.ZIP) and Prepare eBay Listing put each photo's stored original in the ZIP and leave out the separate Inventory QR image. Hidden Listings reuses that generator, so those two buttons follow the same rule. Website listing photos stay watermarked. Facebook, Carousell, card-details listing ZIPs, card-list ZIPs and the QR Generator are unchanged. No SQL, storage, policy or Edge Function changes. Previous Production rollback `8a0203a60733810597147a728016b474ff36912c`.
+
+A read-only check of the shared database found 5,220 displayed card images, each matching a `card_image_variants` row with a non-empty `original_url`. No stored image URL contains `qr`. For card `cd7919ea-fa0b-4c68-8013-87196e7080d5`, both displayed photos are the watermarked variants and both originals differ. Package checksums, deployment comparison and the Production ZIP hash check are recorded after the release workflow.
+
 ## Production 2026-12-14-v01 · Mobile eBay purchase action
 
 Promotes Dev 2026-12-14-v01 (28739dd666b3e5245721bc94fecf9b96ec6382a3, validated by 49242823114) over 2026-12-13-v01. The mobile purchase bar mirrors the current available card's inline eBay link beside Contact to Buy. Unlinked cards keep the existing layout. Desktop actions remain unchanged. No SQL or backend changes. Prior rollback 01859239. [Production validation](https://github.com/collecttcg/Collect_TCG/actions/runs/49243421420) passed, including synthetic Chromium at 320, 390, 430 and 1280px, contact sheet, link removal on next unlinked card, both ZIP integrity checks and deployed file comparisons. [Pages deployed](https://github.com/collecttcg/Collect_TCG/actions/runs/49243579895) and production-last-known-good advanced to 8a0203a6. Native Safari, external eBay navigation and live owner sessions were not exercised.
