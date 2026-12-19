@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-20-v01 · Remove listing notice
+
+Promotes Dev 2026-12-20-v01 (af0271388aafea6fc1186195873368ac4ab6a828) over 2026-12-17-v01. Removed the gold USD 6,000+ note from listing tiles and details, the amount from the card shipping reminder and unused alert handlers. Kept the price calculation, owner Insights threshold, contact options, About Us policy and post templates. No SQL or backend change. See release workflow for checks.
+
 ## Production 2026-12-17-v01 · eBay listing photos download as originals
 
 Promotes Dev 2026-12-17-v01 (`a3e2e340a44eb7d9f3b02f8a671f169aa69ccb6d`, merge `0f5cddfbaedfafa2a2bb7b47025ee4aee133ea58`, Dev main `9274a835e05b0d31802556ef4bfe61c342131dc4`, [Dev release](https://github.com/collecttcg/Collect_TCG_Dev/actions/runs/49842143098)) over Production 2026-12-14-v01. On the eBay Listing generator, Download Images (.ZIP) and Prepare eBay Listing put each photo's stored original in the ZIP and leave out the separate Inventory QR image. Hidden Listings reuses that generator, so those two buttons follow the same rule. Website listing photos stay watermarked. Facebook, Carousell, card-details listing ZIPs, card-list ZIPs and the QR Generator are unchanged. No SQL, storage, policy or Edge Function changes. Previous rollback `8a0203a60733810597147a728016b474ff36912c`.

@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-17-v01 — eBay listing image ZIP uses original photos and omits the inventory QR.
+# 2026-12-20-v01 — Remove high-value listing notice.
 on:
   workflow_dispatch:
   push:
@@ -241,9 +241,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-17-v01
-          PREVIOUS_VERSION: 2026-12-14-v01
-          PREVIOUS_COMMIT: a11d5a148fb174b35a88d683ecbe4764212d8304
+          RELEASE_VERSION: 2026-12-20-v01
+          PREVIOUS_VERSION: 2026-12-17-v01
+          PREVIOUS_COMMIT: 9e4fd773887694faae2ce87be9daaeee879c554a
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -260,10 +260,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-17-v01-packages
+          name: Collect-TCG-Production-2026-12-20-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-17-v01-full.zip
-            release/Collect-TCG-Production-2026-12-14-v01-to-2026-12-17-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-20-v01-full.zip
+            release/Collect-TCG-Production-2026-12-17-v01-to-2026-12-20-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -271,19 +271,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-17-v01.txt'
+          MANIFEST='release-manifests/2026-12-20-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-17-v01'
-            echo 'Previous Production: 2026-12-14-v01'
-            echo 'Development promoted from: 2026-12-17-v01 (source a3e2e340a44eb7d9f3b02f8a671f169aa69ccb6d, merge 0f5cddfbaedfafa2a2bb7b47025ee4aee133ea58).'
-            echo 'Purpose: eBay listing image downloads use each photo stored original and omit the separate inventory QR image.'
+            echo 'Version: 2026-12-20-v01'
+            echo 'Previous Production: 2026-12-17-v01'
+            echo 'Development promoted from: 2026-12-20-v01 (source af0271388aafea6fc1186195873368ac4ab6a828).'
+            echo 'Purpose: Remove the USD 6,000 listing notice from tiles and card details.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-17-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-14-v01-to-2026-12-17-v01-patch.zip'
-            echo 'Changed files: eBay listing ZIP helper, shared single-card ZIP option, variant read error option, cache references, regression fixture, Production workflow and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-20-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-17-v01-to-2026-12-20-v01-patch.zip'
+            echo 'Changed files: Tiles, details, pricing, entry points, browser fixture, workflow and baseline.'
             echo 'SQL required: None.'
-            echo 'Validation: eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: The eBay ZIP fixture uses stored original and watermarked URLs without an owner browser session. Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and a live owner click were not exercised. Website display photos are unchanged. SQL was not run by this release.'
             echo
             cat release/checksums.txt
@@ -291,7 +291,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-17-v01: record package validation'
+          git commit -m 'Production 2026-12-20-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
