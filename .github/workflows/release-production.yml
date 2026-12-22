@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-20-v01 — Remove high-value listing notice.
+# 2026-12-22-v01 — Owner-only Collection and public navigation.
 on:
   workflow_dispatch:
   push:
@@ -39,6 +39,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/invoice-browser"
           "$RUNNER_TEMP/invoice-browser/bin/pip" install playwright==1.55.0
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/invoice-privacy-browser.py
+          node tests/collection-access.mjs
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/newly-added-sort.py .
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/inventory-tools-layout.py .
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/insights-overview.py
@@ -241,9 +242,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-20-v01
-          PREVIOUS_VERSION: 2026-12-17-v01
-          PREVIOUS_COMMIT: 9e4fd773887694faae2ce87be9daaeee879c554a
+          RELEASE_VERSION: 2026-12-22-v01
+          PREVIOUS_VERSION: 2026-12-20-v01
+          PREVIOUS_COMMIT: 90e937f1f5eafa0a6c477df1d0fdc17df2fef9ac
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -260,10 +261,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-20-v01-packages
+          name: Collect-TCG-Production-2026-12-22-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-20-v01-full.zip
-            release/Collect-TCG-Production-2026-12-17-v01-to-2026-12-20-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-22-v01-full.zip
+            release/Collect-TCG-Production-2026-12-20-v01-to-2026-12-22-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -271,19 +272,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-20-v01.txt'
+          MANIFEST='release-manifests/2026-12-22-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-20-v01'
-            echo 'Previous Production: 2026-12-17-v01'
-            echo 'Development promoted from: 2026-12-20-v01 (source af0271388aafea6fc1186195873368ac4ab6a828).'
-            echo 'Purpose: Remove the USD 6,000 listing notice from tiles and card details.'
+            echo 'Version: 2026-12-22-v01'
+            echo 'Previous Production: 2026-12-20-v01'
+            echo 'Development promoted from: 2026-12-22-v01 (source 31b835212be2bf80f0e176a3c755b97d06f08e24).'
+            echo 'Purpose: Restrict Collection listings and recommendations to owners. Move Sold and About Us into the header.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-20-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-17-v01-to-2026-12-20-v01-patch.zip'
-            echo 'Changed files: Tiles, details, pricing, entry points, browser fixture, workflow and baseline.'
-            echo 'SQL required: None.'
-            echo 'Validation: Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-22-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-20-v01-to-2026-12-22-v01-patch.zip'
+            echo 'Changed files: Navigation, routes, authentication, catalogue, listing visibility, related cards, home, social templates, styles, cache references, SEO generator, migration, tests, release workflow and baseline.'
+            echo 'SQL required: 2026-12-22-v01-OWNER-COLLECTION.sql applied and verified.'
+            echo 'Validation: Collection routing and suggestions, mobile and desktop navigation, Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: The eBay ZIP fixture uses stored original and watermarked URLs without an owner browser session. Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and a live owner click were not exercised. Website display photos are unchanged. SQL was not run by this release.'
             echo
             cat release/checksums.txt
@@ -291,7 +292,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-20-v01: record package validation'
+          git commit -m 'Production 2026-12-22-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
@@ -303,7 +304,7 @@ jobs:
           CHECK_DIR="$(mktemp -d)"
           for attempt in $(seq 1 30); do
             MATCH=true
-            for FILE in src/ui/enhancement-2.js src/features/content/reviews.js src/features/cards/tiles.js src/features/cards/pricing.js src/features/cards/related.js src/app/theme.js src/features/owner/insights.js src/features/owner/insights-dashboard.js src/styles/27-insights-dashboard.css src/features/owner/inventory-value-overview.js src/features/owner/card-owner-category.js src/features/owner/ebay-messages.js src/features/owner/ebay-banlist.js src/features/owner/invoice-export.js src/features/owner/invoice-pdf.js src/features/owner/invoice.js src/features/owner/dashboard.js src/features/owner/tools.js src/features/owner/image-maintenance.js src/features/owner/bulk-status.js assets/shop-logo.png assets/about-buying.css assets/instagram-contact.svg assets/messenger-contact.svg assets/ebay-post-generator.svg assets/facebook-post-generator.svg assets/carousell-post-generator.png src/features/inventory/page-shell.js src/app/routing.js index.html reviews/index.html sitemap.xml collections/one-piece-carddass-hyper-battle/index.html src/main.js src/app/register-features.js assets/sold-download-ribbon.png src/features/inventory/page.js src/features/inventory/pagination.js src/features/social/posts-ebay-link.js src/features/owner/forms.js src/features/owner/editor.js src/services/auth.js src/features/cards/details.js src/app/startup.js src/app/initialize.js src/services/catalogue.js src/features/media/images.js src/features/core/utilities.js src/features/social/posts.js src/features/social/posts-giveaway.js src/features/social/posts-marketplace.js src/features/social/posts-facebook-ebay.js src/features/social/posts-card-list.js src/features/content/information.js src/features/owner/card-scanner.js src/features/owner/add.js src/styles/01-foundation.css src/styles/02-components.css; do
+            for FILE in src/app/navigation.js src/features/cards/repository.js src/features/content/home.js src/features/inventory/filtering.js src/features/social/posts-giveaway.js seo-slugs.json src/ui/enhancement-2.js src/features/content/reviews.js src/features/cards/tiles.js src/features/cards/pricing.js src/features/cards/related.js src/app/theme.js src/features/owner/insights.js src/features/owner/insights-dashboard.js src/styles/27-insights-dashboard.css src/features/owner/inventory-value-overview.js src/features/owner/card-owner-category.js src/features/owner/ebay-messages.js src/features/owner/ebay-banlist.js src/features/owner/invoice-export.js src/features/owner/invoice-pdf.js src/features/owner/invoice.js src/features/owner/dashboard.js src/features/owner/tools.js src/features/owner/image-maintenance.js src/features/owner/bulk-status.js assets/shop-logo.png assets/about-buying.css assets/instagram-contact.svg assets/messenger-contact.svg assets/ebay-post-generator.svg assets/facebook-post-generator.svg assets/carousell-post-generator.png src/features/inventory/page-shell.js src/app/routing.js index.html reviews/index.html sitemap.xml collections/one-piece-carddass-hyper-battle/index.html src/main.js src/app/register-features.js assets/sold-download-ribbon.png src/features/inventory/page.js src/features/inventory/pagination.js src/features/social/posts-ebay-link.js src/features/owner/forms.js src/features/owner/editor.js src/services/auth.js src/features/cards/details.js src/app/startup.js src/app/initialize.js src/services/catalogue.js src/features/media/images.js src/features/core/utilities.js src/features/social/posts.js src/features/social/posts-giveaway.js src/features/social/posts-marketplace.js src/features/social/posts-facebook-ebay.js src/features/social/posts-card-list.js src/features/content/information.js src/features/owner/card-scanner.js src/features/owner/add.js src/styles/01-foundation.css src/styles/02-components.css; do
               if ! curl -fsSL --max-time 10 "$BASE/$FILE?release=$GITHUB_SHA" -o "$CHECK_DIR/file" || ! cmp -s "$FILE" "$CHECK_DIR/file"; then
                 MATCH=false
                 break

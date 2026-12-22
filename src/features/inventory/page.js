@@ -1,5 +1,5 @@
 import { createInventoryPagination, fullRowPageSize } from './pagination.js?v=2026-12-01-v01';
-import { registerInventoryShell } from './page-shell.js?v=2026-12-13-v01';
+import { registerInventoryShell } from './page-shell.js?v=2026-12-22-v01';
 /** 2026-09-29-v09: inventory interaction controller. */
 export function register(appContext){
   registerInventoryShell(appContext);
@@ -30,6 +30,7 @@ export function register(appContext){
   }
 
 function renderInventoryPage(scope = "inventory"){
+    if(scope==="collection" && !appContext.canViewCollection()) scope="inventory";
     appContext.cleanupInventoryRenderListeners();
     appContext.inventoryRenderController=new AbortController();
     const inventorySignal=appContext.inventoryRenderController.signal;

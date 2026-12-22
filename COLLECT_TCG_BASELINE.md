@@ -12,6 +12,12 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## 2026-12-22 · Owner-only Collection
+
+Approved shared migration 2026-12-22-v01-OWNER-COLLECTION.sql applied and verified. Anonymous and non-owner authenticated roles returned 491 other cards and zero Collection rows, game order or card order. Owner role read all 105 NFS rows including 10 drafts and 95 live ordering entries. Public SEO and trending returned no Collection listings. Public media URLs remain unchanged. Preserve the privacy policy on frontend rollback. Verified with database roles and local fixtures. Native Safari and live owner login were not exercised.
+
+Production 2026-12-22-v01 replaces 2026-12-20-v01 from Dev 2026-12-22-v01 (31b835212be2bf80f0e176a3c755b97d06f08e24). Verified owners access Collection through More. Sold and About Us now occupy the header slots. Excludes NFS from public details, discovery, suggestions and SEO. Retains Production Inventory rearrangement. Previous rollback 2ef73c61. Workflow and deployment pending.
+
 ## 2026-12-20 · Shared Inventory custom order
 
 One-time data update for Dev and Production in public.inventory_card_order. Applied the new-card placement comparator within each game, preserving ties and game positions. Updated 324 of 358 available listings. Read back all 358 positions through get_inventory_card_order and verified exact match. Only changed sort_order and updated_at for moved rows. No schema, RLS, application, or deployment changes. The owner has a private before/after CSV for rollback. No live browser session used.
