@@ -1,0 +1,14 @@
+Version: 2026-12-23-v02
+Previous Production: 2026-12-23-v01
+Development promoted from: 2026-12-23-v03 (source ef9ff71d86acae5c28d31d570b7691a99a8586db).
+Purpose: Speed up Facebook Drop preparation with compact JPEG posters and cap the complete ZIP at 20 MB.
+Source commit: 7d944cfc86582f1ded9c4410cc60e7b516531f49
+Full ZIP: Collect-TCG-Production-2026-12-23-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-23-v01-to-2026-12-23-v02-patch.zip
+Changed files: Collage renderer, posts and card list, registry, main and index, browser test, workflow and baseline.
+SQL required: None.
+Validation: Drop JPEG grouping, ZIP size and compression retry in Chromium with fixture images and JSZip, Collection routing and suggestions, mobile and desktop navigation, Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: The eBay ZIP fixture uses stored original and watermarked URLs without an owner browser session. Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and a live owner click were not exercised. Website display photos are unchanged. SQL was not run by this release.
+
+75220f0a0e0d51a1c7bb730739f8362248f92ab3ea1d1ed58f08116c0967a126  release/Collect-TCG-Production-2026-12-23-v02-full.zip
+a901fe1cde0d213bd719dc280e73e0ff7e9e602b11d16f195cbcb7e090d11a69  release/Collect-TCG-Production-2026-12-23-v01-to-2026-12-23-v02-patch.zip
