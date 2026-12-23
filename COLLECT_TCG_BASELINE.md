@@ -3,11 +3,11 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `ac04a2ef4fe6e4d4396d31b51d80beb780365604`.
-- Production latest non-baseline commit: `9e93952d229e7a5478c2c8e19d048893eb5433d6`.
-- Production rollback ref: `0b156cf4c9312d0c47fb5572d90a477d8e3961f2`.
-- Latest local release manifest: [`2026-12-22-v01`](release-manifests/2026-12-22-v01.txt) from `56d5cb224803d814c69e3f09d9e166808268254f`.
-- Latest local change: `9e93952d229e7a5478c2c8e19d048893eb5433d6` · Production 2026-12-23-v01: promote grouped Facebook Drop inventory posters from Dev 2026-12-23-v02.
+- Development latest non-baseline commit: `bb5613186049af58a1111aed7dcdd3c72a6759fe`.
+- Production latest non-baseline commit: `110ad0c1a840f385971bdc0d43187404023d5f12`.
+- Production rollback ref: `1c3910472ac2a72513f90941fc4fc42a47c23c55`.
+- Latest local release manifest: [`2026-12-23-v01`](release-manifests/2026-12-23-v01.txt) from `b9deab56669afbff3998675ba44514964cb69837`.
+- Latest local change: `110ad0c1a840f385971bdc0d43187404023d5f12` · Production 2026-12-23-v02: promote compact Facebook Drop ZIP from Dev 2026-12-23-v03.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
