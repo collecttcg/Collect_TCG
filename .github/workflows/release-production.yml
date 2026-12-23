@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-23-v01 — Facebook Drop inventory posters.
+# 2026-12-23-v02 — Compact Facebook Drop ZIP.
 on:
   workflow_dispatch:
   push:
@@ -38,7 +38,8 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/invoice-browser"
           "$RUNNER_TEMP/invoice-browser/bin/pip" install playwright==1.55.0
-          "$RUNNER_TEMP/invoice-browser/bin/python" tests/drop-posters.py
+          npm install --prefix "$RUNNER_TEMP/drop-zip" --ignore-scripts --no-audit --no-fund jszip@3.10.1
+          "$RUNNER_TEMP/invoice-browser/bin/python" tests/drop-posters.py "$RUNNER_TEMP/drop-zip/node_modules/jszip/dist/jszip.min.js"
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/invoice-privacy-browser.py
           node tests/collection-access.mjs
           "$RUNNER_TEMP/invoice-browser/bin/python" tests/newly-added-sort.py .
@@ -243,9 +244,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-23-v01
-          PREVIOUS_VERSION: 2026-12-22-v01
-          PREVIOUS_COMMIT: 56d5cb224803d814c69e3f09d9e166808268254f
+          RELEASE_VERSION: 2026-12-23-v02
+          PREVIOUS_VERSION: 2026-12-23-v01
+          PREVIOUS_COMMIT: b9deab56669afbff3998675ba44514964cb69837
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -262,10 +263,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-23-v01-packages
+          name: Collect-TCG-Production-2026-12-23-v02-packages
           path: |
-            release/Collect-TCG-Production-2026-12-23-v01-full.zip
-            release/Collect-TCG-Production-2026-12-22-v01-to-2026-12-23-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-23-v02-full.zip
+            release/Collect-TCG-Production-2026-12-23-v01-to-2026-12-23-v02-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -273,19 +274,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-23-v01.txt'
+          MANIFEST='release-manifests/2026-12-23-v02.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-23-v01'
-            echo 'Previous Production: 2026-12-22-v01'
-            echo 'Development promoted from: 2026-12-23-v02 (source db03594ad29fbe1a94afa09f39a8f4c642a9307c).'
-            echo 'Purpose: Group Facebook Drop posters by game into Slabs and Raw & Sealed using every selected listing.'
+            echo 'Version: 2026-12-23-v02'
+            echo 'Previous Production: 2026-12-23-v01'
+            echo 'Development promoted from: 2026-12-23-v03 (source ef9ff71d86acae5c28d31d570b7691a99a8586db).'
+            echo 'Purpose: Speed up Facebook Drop preparation with compact JPEG posters and cap the complete ZIP at 20 MB.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-23-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-22-v01-to-2026-12-23-v01-patch.zip'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-23-v02-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-23-v01-to-2026-12-23-v02-patch.zip'
             echo 'Changed files: Collage renderer, posts and card list, registry, main and index, browser test, workflow and baseline.'
             echo 'SQL required: None.'
-            echo 'Validation: Drop buttons and PNG grouping in Chromium with fixture images and ZIP adapter, Collection routing and suggestions, mobile and desktop navigation, Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Drop JPEG grouping, ZIP size and compression retry in Chromium with fixture images and JSZip, Collection routing and suggestions, mobile and desktop navigation, Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: The eBay ZIP fixture uses stored original and watermarked URLs without an owner browser session. Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and a live owner click were not exercised. Website display photos are unchanged. SQL was not run by this release.'
             echo
             cat release/checksums.txt
@@ -293,7 +294,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-23-v01: record package validation'
+          git commit -m 'Production 2026-12-23-v02: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good

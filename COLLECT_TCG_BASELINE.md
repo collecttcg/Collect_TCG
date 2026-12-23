@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-23-v02 · Compact Facebook Drop ZIP
+
+Replaces 2026-12-23-v01. From Dev 2026-12-23-v03 (ef9ff71d86acae5c28d31d570b7691a99a8586db). Prior rollback 1c391047. Dev PSA changes excluded. Speed up Facebook Drop preparation with compact JPEG posters and cap the complete ZIP at 20 MB. Both Drop controls retain grouping, caption and 56-item pagination. Render at 2160 × 2700, quality 0.84, STORE in JSZip, then reduce only oversized archives using the encoded posters. Display actual MB. Standalone PNG, Full List and eBay unchanged. No SQL, authorization or analytics changes. Synthetic tests only. Native Safari and live inventory not tested. See compact release workflow for results.
+
 ## Production 2026-12-23-v01 · Facebook Drop inventory posters
 
 Replaces 2026-12-22-v01. Promoted from Dev 2026-12-23-v02 (db03594ad29fbe1a94afa09f39a8f4c642a9307c). Excludes Dev PSA entry. Prior rollback 0b156cf4. Group Facebook Drop posters by game into Slabs and Raw & Sealed using every selected listing. Both Drop buttons use the shared trophy portrait renderer with up to 56 first photos per page, preserving order within each group. Missing photos count as skipped. The short caption, Full List and eBay exports retain their rules. No SQL, permissions or tracking changes. Local JS syntax and synthetic 376-listing grouping checks passed. Browser fixtures use mocked photos and ZIP adapter. Native Safari and live owner inventory not tested. [Release checks](https://github.com/collecttcg/Collect_TCG/actions/runs/51317772981) and [Pages deployment](https://github.com/collecttcg/Collect_TCG/actions/runs/51318072650) passed. Source 9e93952d, deployed 1c391047. All six frontend files matched. Chromium at 1280 and 390 px generated four PNG posters from 60 available images with two skipped. Both package ZIPs passed integrity checks. Deployed files compared and production-last-known-good advanced to 1c391047.
