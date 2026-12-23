@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-23-v01 · Facebook Drop inventory posters
+
+Replaces 2026-12-22-v01. Promoted from Dev 2026-12-23-v02 (db03594ad29fbe1a94afa09f39a8f4c642a9307c). Excludes Dev PSA entry. Prior rollback 0b156cf4. Group Facebook Drop posters by game into Slabs and Raw & Sealed using every selected listing. Both Drop buttons use the shared trophy portrait renderer with up to 56 first photos per page, preserving order within each group. Missing photos count as skipped. The short caption, Full List and eBay exports retain their rules. No SQL, permissions or tracking changes. Local JS syntax and synthetic 376-listing grouping checks passed. Browser fixtures use mocked photos and ZIP adapter. Native Safari and live owner inventory not tested. See release workflow for packaging and deployment status.
+
 ## 2026-12-22 · Owner-only Collection
 
 Approved shared migration 2026-12-22-v01-OWNER-COLLECTION.sql applied and verified. Anonymous and non-owner authenticated roles returned 491 other cards and zero Collection rows, game order or card order. Owner role read all 105 NFS rows including 10 drafts and 95 live ordering entries. Public SEO and trending returned no Collection listings. Public media URLs remain unchanged. Preserve the privacy policy on frontend rollback. Verified with database roles and local fixtures. Native Safari and live owner login were not exercised.
