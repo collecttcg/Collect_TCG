@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-23-v02 — Compact Facebook Drop ZIP.
+# 2026-12-24-v01 — URL-free Facebook Drop with Smart Mix.
 on:
   workflow_dispatch:
   push:
@@ -135,7 +135,9 @@ jobs:
           const source=fs.readFileSync('src/features/social/posts-card-list.js','utf8');
           const full=source.split('function buildFbCardListPost(')[1].split('function buildFbCardDropPost(')[0];
           const drop=source.split('function buildFbCardDropPost(')[1].split('function balancedCardDropCards(')[0];
-          for(const section of [full,drop]) assert.equal((section.match(/\.\.\.officialEbayAccountLines\(\)/g)||[]).length,1);
+          assert.doesNotMatch(drop,/officialEbayAccountLines|getWebsiteShareUrl|https?:/);
+          assert.match(drop,/withoutLinks/);
+          assert.equal((full.match(/\.\.\.officialEbayAccountLines\(\)/g)||[]).length,1);
           assert.equal((source.match(/View our seller history and feedback/g)||[]).length,0);
           for(let i=1;i<=5;i++) assert.match(source,new RegExp('COLLECT_TCG_'+i+': https://www\\.ebay\\.'));
           assert.match(fs.readFileSync('src/features/social/posts.js','utf8'),/posts-card-list\.js\?v=[^\x27"]+/);
@@ -244,9 +246,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-23-v02
-          PREVIOUS_VERSION: 2026-12-23-v01
-          PREVIOUS_COMMIT: b9deab56669afbff3998675ba44514964cb69837
+          RELEASE_VERSION: 2026-12-24-v01
+          PREVIOUS_VERSION: 2026-12-23-v02
+          PREVIOUS_COMMIT: a150b32173505fa5925322dcb4029e6c5966644d
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -263,10 +265,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-23-v02-packages
+          name: Collect-TCG-Production-2026-12-24-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-23-v02-full.zip
-            release/Collect-TCG-Production-2026-12-23-v01-to-2026-12-23-v02-patch.zip
+            release/Collect-TCG-Production-2026-12-24-v01-full.zip
+            release/Collect-TCG-Production-2026-12-23-v02-to-2026-12-24-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -274,19 +276,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-23-v02.txt'
+          MANIFEST='release-manifests/2026-12-24-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-23-v02'
-            echo 'Previous Production: 2026-12-23-v01'
-            echo 'Development promoted from: 2026-12-23-v03 (source ef9ff71d86acae5c28d31d570b7691a99a8586db).'
-            echo 'Purpose: Speed up Facebook Drop preparation with compact JPEG posters and cap the complete ZIP at 20 MB.'
+            echo 'Version: 2026-12-24-v01'
+            echo 'Previous Production: 2026-12-23-v02'
+            echo 'Development promoted from: 2026-12-24-v01 (source e2c50f450e03a8a78bd23cb00f571247c5c83eac).'
+            echo 'Purpose: URL-free Facebook Drops with eBay labels and Smart Mix.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-23-v02-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-23-v01-to-2026-12-23-v02-patch.zip'
-            echo 'Changed files: Collage renderer, posts and card list, registry, main and index, browser test, workflow and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-24-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-23-v02-to-2026-12-24-v01-patch.zip'
+            echo 'Changed files: Posts and card list, registry, main and index, browser test, workflow and baseline.'
             echo 'SQL required: None.'
-            echo 'Validation: Drop JPEG grouping, ZIP size and compression retry in Chromium with fixture images and JSZip, Collection routing and suggestions, mobile and desktop navigation, Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Smart Mix and link-free captions, Drop JPEG grouping, ZIP size and compression retry in Chromium with fixture images and JSZip, Collection routing and suggestions, mobile and desktop navigation, Threshold and above-threshold listing prices without alerts, eBay original-photo ZIP fixture and unchanged Facebook ZIP fixture; Mobile eBay and contact buttons, unlinked card navigation, Inventory grid with saved compact preference, Reviews connection states, Owner Insights desktop and mobile fixture; raw, graded, sealed and missing-item description fixtures; per-photo watermark fixtures; Inventory Tools layout fixtures; invoice privacy and Newly Added fixtures; rollback anchor; Production JavaScript syntax; Production/retained contracts; generated eBay title fixtures; direct eBay card-detail CTA, compact mobile action, and desktop-only all-listing-images ZIP download contracts; Insights country attribution contract; Facebook/eBay and snapshot contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: The eBay ZIP fixture uses stored original and watermarked URLs without an owner browser session. Inventory Tools and invoice fixtures use synthetic cards at desktop and mobile Chromium widths. Native Safari and a live owner click were not exercised. Website display photos are unchanged. SQL was not run by this release.'
             echo
             cat release/checksums.txt
@@ -294,7 +296,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-23-v02: record package validation'
+          git commit -m 'Production 2026-12-24-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
