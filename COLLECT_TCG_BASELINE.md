@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `78f7a30eabe4281979b870c6c134fd20ba34fd96`.
-- Production latest non-baseline commit: `9f56fdf4c776d09206d9793bc4988f2ccb441750`.
-- Production rollback ref: `c00bd8ffa1986f4ad0307b9ce361339672ed0195`.
-- Latest local release manifest: [`2026-12-23-v02`](release-manifests/2026-12-23-v02.txt) from `7d944cfc86582f1ded9c4410cc60e7b516531f49`.
-- Latest local change: `9f56fdf4c776d09206d9793bc4988f2ccb441750` · Production 2026-12-24-v01: URL-free Facebook Drop with Smart Mix and eBay labels.
+- Production latest non-baseline commit: `ea9c661fb2497d3924f07b2ee1399f78010f74f0`.
+- Production rollback ref: `ea9c661fb2497d3924f07b2ee1399f78010f74f0`.
+- Latest local release manifest: [`2026-12-24-v01`](release-manifests/2026-12-24-v01.txt) from `329ee0da3ad65b6d11db6907bb223eb11d7a0e09`.
+- Latest local change: `ea9c661fb2497d3924f07b2ee1399f78010f74f0` · Production 2026-12-24-v01: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
