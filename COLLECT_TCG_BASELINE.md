@@ -14,6 +14,8 @@ This section records GitHub state. The release manifest and workflow results det
 
 ## Production 2026-12-24-v01 · URL-free Facebook Drop
 
+[Production checks](https://github.com/collecttcg/Collect_TCG/actions/runs/51590079732) passed, including Chromium desktop/mobile fixtures for Smart Mix, copy, category downloads, Owner isolation, syntax, SEO and both ZIP integrity checks. [Pages deployment](https://github.com/collecttcg/Collect_TCG/actions/runs/51590144862) succeeded at 329ee0da3ad65b6d11db6907bb223eb11d7a0e09. Deployed file comparison passed. production-last-known-good advanced to ea9c661fb2497d3924f07b2ee1399f78010f74f0.
+
 Replaces 2026-12-23-v02. Promoted from Dev 2026-12-24-v01 (e2c50f450e03a8a78bd23cb00f571247c5c83eac). Prior rollback c00bd8ffa1986f4ad0307b9ce361339672ed0195. Dev PSA work excluded. Smart Mix defaults to eight picks, prioritizing half with eBay links where available. Saved limits and manual order remain. Regenerate Mix rotates picks. Browser-local history uses successful copies over seven days. Drop captions omit links and mark eligible cards as Listed on eBay. Full List and category collage behavior retained. No SQL or permission changes. [Release manifest](release-manifests/2026-12-24-v01.txt). Native Safari and live inventory not tested.
 
 ## Production 2026-12-23-v02 · Compact Facebook Drop ZIP
