@@ -12,6 +12,10 @@
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
 
+## Production 2026-12-26-v01 · Installable PWA
+
+Promotes approved Dev 2026-12-26-v01 (`e62a916c9e7e4cad096d9a7997671e7fe1688f32`, source `a66f89dfc54702693d995a2975c3788dbfbc3992`) over Production 2026-12-24-v01. Production can be installed as a standalone Collect TCG app from `/Collect_TCG/`. Manifest `start_url` and `scope` are `/Collect_TCG/`. Branded 192/512/maskable/180 icons, iOS and Android meta tags, a `/Collect_TCG/` service worker, and a dismissible Install prompt are on Production. HTML navigations and Supabase/API traffic stay network-only. Exclude User Insight is applied before any visit or card-view event. An already-excluded browser publishes a non-secret `/Collect_TCG/?insights_excluded=1` install start URL. `#/analytics-exclude` remains available in standalone mode. `#sfCount` returns when the sidebar count node is absent. Production layout, scanner endpoint `scan-card-ai`, Production analytics, permissions, SEO pages and retained contracts are preserved. Dev analytics-test exclusion and Dev scanner endpoints are not promoted. No SQL. Local syntax, PWA unit tests, Chromium PWA checks at 1280 and 390 with analytics exclusion, and existing Production fixtures passed. Native iOS Safari and Android Chrome install, native Safari, and a live owner session were not tested. Release workflow, Pages deployment, ZIP checksums and rollback advancement are recorded after those jobs finish.
+
 ## Production 2026-12-24-v01 · URL-free Facebook Drop
 
 [Production checks](https://github.com/collecttcg/Collect_TCG/actions/runs/51590079732) passed, including Chromium desktop/mobile fixtures for Smart Mix, copy, category downloads, Owner isolation, syntax, SEO and both ZIP integrity checks. [Pages deployment](https://github.com/collecttcg/Collect_TCG/actions/runs/51590144862) succeeded at 329ee0da3ad65b6d11db6907bb223eb11d7a0e09. Deployed file comparison passed. production-last-known-good advanced to ea9c661fb2497d3924f07b2ee1399f78010f74f0.
