@@ -1,0 +1,14 @@
+Version: 2026-12-26-v02
+Previous Production: 2026-12-26-v01
+Development promoted from: 2026-12-26-v02 (source f02be014f03017ca0cf95ceddefd229ebf6edf47, feature merge ef4a2fc1452cef3750a6fc4927938d3806de0546).
+Purpose: Fix iOS standalone PWA safe-area / Dynamic Island overlap on sticky header, nav links, logo, modals/drawers, and bottom bars, with cache and service-worker refresh.
+Source commit: ed447dd0bd2c6c8cd0abb559a0c70a138e8e0886
+Full ZIP: Collect-TCG-Production-2026-12-26-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-26-v01-to-2026-12-26-v02-patch.zip
+Changed files: Foundation and component CSS safe-area variables/insets, index.html, reviews/index.html, generated cards/**/index.html cache refs, sw.js cache key, app module imports, PWA browser/unit tests, workflow and baseline.
+SQL required: None.
+Validation: Safe-area CSS variables and cache-bust contracts, HTML PWA meta tags, service worker registration and no-stale-data cache rules, Chromium PWA checks at 1280x800 and 390x844 with zero inset and simulated Dynamic Island/home-indicator insets, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Synthetic catalogue fixtures. Physical iPhone Dynamic Island standalone install was not exercised. Native Safari and a live owner session were not tested. SQL was not run by this release.
+
+257f8ab5e59febef5f1f4de1495ad19f340b1f11479c3ba5e7bee5107ade08ee  release/Collect-TCG-Production-2026-12-26-v02-full.zip
+bfe554fcf69f7f55f33f817290084ebc9fb9987908a103cd5f75c358d8ef5a8a  release/Collect-TCG-Production-2026-12-26-v01-to-2026-12-26-v02-patch.zip
