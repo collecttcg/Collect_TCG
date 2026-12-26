@@ -220,7 +220,7 @@ async function removeLegacyAppRefreshCaches(){
     try{
       if("caches" in window){
         const keys=await caches.keys();
-        await Promise.all(keys.filter(key=>key!=="collect-tcg-pwa-2026-12-26-v01").map(key=>caches.delete(key)));
+        await Promise.all(keys.filter(key=>key!=="collect-tcg-pwa-2026-12-26-v02").map(key=>caches.delete(key)));
       }
     }catch(error){
       console.warn("Could not clear legacy app caches:",error);

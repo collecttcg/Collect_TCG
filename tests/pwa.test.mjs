@@ -68,7 +68,8 @@ test('index.html exposes the required PWA meta tags and icon links',()=>{
 test('service worker registers under the Production scope and never caches live listing or API data',()=>{
   const sw=read('sw.js');
   const startup=read('src/app/startup.js');
-  assert.match(sw,/collect-tcg-pwa-2026-12-26-v01/);
+  assert.match(sw,/collect-tcg-pwa-2026-12-26-v02/);
+  assert.doesNotMatch(sw,/collect-tcg-pwa-2026-12-26-v01/);
   assert.match(sw,/request\.method!=="GET"/);
   assert.match(sw,/url\.origin!==self\.location\.origin/);
   assert.match(sw,/supabase/);
@@ -236,6 +237,47 @@ test('excluded standalone storage blocks visits and card views without a URL mar
     globalThis.matchMedia=original.matchMedia;
     Object.defineProperty(globalThis,'navigator',{configurable:true,value:original.navigator});
   }
+});
+
+test('safe-area CSS variables keep standalone PWA chrome clear of iOS insets',()=>{
+  const foundation=read('src/styles/01-foundation.css');
+  const components=read('src/styles/02-components.css');
+  const html=read('index.html');
+  assert.match(foundation,/--safe-top:env\(safe-area-inset-top,0px\)/);
+  assert.match(foundation,/--safe-bottom:env\(safe-area-inset-bottom,0px\)/);
+  assert.match(foundation,/--safe-left:env\(safe-area-inset-left,0px\)/);
+  assert.match(foundation,/--safe-right:env\(safe-area-inset-right,0px\)/);
+  assert.match(components,/Production 2026-12-26-v02 — iOS standalone PWA safe areas/);
+  assert.match(components,/padding-top:var\(--safe-top\) !important/);
+  assert.match(components,/position:sticky !important/);
+  assert.match(components,/overflow-x:clip !important/);
+  assert.match(components,/bottom:calc\(18px \+ var\(--safe-bottom\)\) !important/);
+  assert.match(components,/top:calc\(18px \+ var\(--safe-top\)\) !important/);
+  assert.match(html,/viewport-fit=cover/);
+  assert.match(html,/apple-mobile-web-app-status-bar-style" content="black-translucent"/);
+  assert.match(foundation,/var\(--safe-bottom\)/);
+  assert.match(components,/var\(--safe-top\)/);
+  assert.match(components,/var\(--safe-bottom\)/);
+});
+
+test('Production shell cache-busts CSS and JS at 2026-12-26-v02',()=>{
+  const html=read('index.html');
+  const reviews=read('reviews/index.html');
+  const main=read('src/main.js');
+  const startup=read('src/app/startup.js');
+  assert.match(html,/01-foundation\.css\?[^"]*pwa=2026-12-26-v02/);
+  assert.match(html,/02-components\.css\?[^"]*safe-area=2026-12-26-v02/);
+  assert.match(html,/src\/main\.js\?v=2026-12-26-v02/);
+  assert.match(reviews,/pwa=2026-12-26-v02/);
+  assert.match(reviews,/safe-area=2026-12-26-v02/);
+  assert.match(reviews,/main\.js\?v=2026-12-26-v02/);
+  assert.match(main,/register-features\.js\?v=2026-12-26-v02/);
+  assert.match(main,/initialize\.js\?v=2026-12-26-v02/);
+  assert.match(startup,/collect-tcg-pwa-2026-12-26-v02/);
+  assert.doesNotMatch(html,/2026-12-26-v01/);
+  assert.doesNotMatch(startup,/collect-tcg-pwa-2026-12-26-v01/);
+  assert.match(html,/\/Collect_TCG\//);
+  assert.doesNotMatch(html,/Collect_TCG_Dev/);
 });
 
 test('static manifest start_url stays clean for non-excluded installs',()=>{
