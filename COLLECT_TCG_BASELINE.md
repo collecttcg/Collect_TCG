@@ -3,11 +3,11 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `f53832b4c39b511aa5c20b13504425955f032b75`.
-- Production latest non-baseline commit: `2fc777943a9fb0dd75fbdaaecff2ffd338834593`.
+- Development latest non-baseline commit: `f02be014f03017ca0cf95ceddefd229ebf6edf47`.
+- Production latest non-baseline commit: `29237b5b12a300e3af6877afc2d0c8b72eeaff57`.
 - Production rollback ref: `2fc777943a9fb0dd75fbdaaecff2ffd338834593`.
 - Latest local release manifest: [`2026-12-26-v01`](release-manifests/2026-12-26-v01.txt) from `d4891eb30f66060bc9b11676448f713c9c42c3ff`.
-- Latest local change: `2fc777943a9fb0dd75fbdaaecff2ffd338834593` · Production 2026-12-26-v01: record package validation.
+- Latest local change: `cf1fcc220a9979e2a765ccf807a65b4be3752ce7` · Production 2026-12-26-v02: iOS PWA safe-area / Dynamic Island fix.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
