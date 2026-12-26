@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-26-v01 — Installable Production PWA with Insights exclusion.
+# 2026-12-26-v02 — iOS standalone PWA Dynamic Island and safe-area fix.
 on:
   workflow_dispatch:
   push:
@@ -169,7 +169,11 @@ jobs:
           ! grep -Fq 'analytics-test-exclusion' src/app/register-features.js
           grep -Fq '"start_url": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
           grep -Fq '"scope": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
-          grep -Fq 'collect-tcg-pwa-2026-12-26-v01' sw.js
+          grep -Fq 'collect-tcg-pwa-2026-12-26-v02' sw.js
+          grep -Fq -- '--safe-top:env(safe-area-inset-top,0px)' src/styles/01-foundation.css
+          grep -Fq 'safe-area=2026-12-26-v02' index.html
+          grep -Fq 'viewport-fit=cover' index.html
+          grep -Fq 'black-translucent' index.html
           grep -Fq 'isHtmlNavigation(request)' sw.js
           grep -Fq 'navigator.serviceWorker.register(root+"sw.js",{scope:root})' src/app/startup.js
           grep -Fq '/Collect_TCG/' src/app/startup.js
@@ -262,9 +266,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-26-v01
-          PREVIOUS_VERSION: 2026-12-24-v01
-          PREVIOUS_COMMIT: 29d20ad064b612e251aa94a030f1cad80b478223
+          RELEASE_VERSION: 2026-12-26-v02
+          PREVIOUS_VERSION: 2026-12-26-v01
+          PREVIOUS_COMMIT: 18a4a4d58bd86b6fe3f9b214d63ca16ac72da15a
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -281,10 +285,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-26-v01-packages
+          name: Collect-TCG-Production-2026-12-26-v02-packages
           path: |
-            release/Collect-TCG-Production-2026-12-26-v01-full.zip
-            release/Collect-TCG-Production-2026-12-24-v01-to-2026-12-26-v01-patch.zip
+            release/Collect-TCG-Production-2026-12-26-v02-full.zip
+            release/Collect-TCG-Production-2026-12-26-v01-to-2026-12-26-v02-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -292,27 +296,27 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-26-v01.txt'
+          MANIFEST='release-manifests/2026-12-26-v02.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-26-v01'
-            echo 'Previous Production: 2026-12-24-v01'
-            echo 'Development promoted from: 2026-12-26-v01 (source e62a916c9e7e4cad096d9a7997671e7fe1688f32).'
-            echo 'Purpose: Installable Production PWA with branded icons, a scoped service worker, and Insights exclusion in standalone mode.'
+            echo 'Version: 2026-12-26-v02'
+            echo 'Previous Production: 2026-12-26-v01'
+            echo 'Development promoted from: 2026-12-26-v02 (source f02be014f03017ca0cf95ceddefd229ebf6edf47, feature merge ef4a2fc1452cef3750a6fc4927938d3806de0546).'
+            echo 'Purpose: Fix iOS standalone PWA safe-area / Dynamic Island overlap on sticky header, nav links, logo, modals/drawers, and bottom bars, with cache and service-worker refresh.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-26-v01-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-24-v01-to-2026-12-26-v01-patch.zip'
-            echo 'Changed files: Manifest, icons, service worker, index meta tags, startup install prompt, analytics exclusion install marker, foundation CSS, cache references, PWA tests, workflow and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-26-v02-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-26-v01-to-2026-12-26-v02-patch.zip'
+            echo 'Changed files: Foundation and component CSS safe-area variables/insets, index.html, reviews/index.html, generated cards/**/index.html cache refs, sw.js cache key, app module imports, PWA browser/unit tests, workflow and baseline.'
             echo 'SQL required: None.'
-            echo 'Validation: Manifest fields and icon dimensions, HTML PWA meta tags, service worker registration and no-stale-data cache rules, install prompt standalone hiding, Chromium PWA checks at 1280 and 390 with analytics exclusion, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
-            echo 'Validation limitations: Synthetic catalogue fixtures. Native iOS Safari and Android Chrome install flows were not exercised. Native Safari and a live owner session were not tested. SQL was not run by this release.'
+            echo 'Validation: Safe-area CSS variables and cache-bust contracts, HTML PWA meta tags, service worker registration and no-stale-data cache rules, Chromium PWA checks at 1280x800 and 390x844 with zero inset and simulated Dynamic Island/home-indicator insets, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation limitations: Synthetic catalogue fixtures. Physical iPhone Dynamic Island standalone install was not exercised. Native Safari and a live owner session were not tested. SQL was not run by this release.'
             echo
             cat release/checksums.txt
           } > "$MANIFEST"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-26-v01: record package validation'
+          git commit -m 'Production 2026-12-26-v02: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
