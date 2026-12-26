@@ -1,0 +1,14 @@
+Version: 2026-12-26-v01
+Previous Production: 2026-12-24-v01
+Development promoted from: 2026-12-26-v01 (source e62a916c9e7e4cad096d9a7997671e7fe1688f32).
+Purpose: Installable Production PWA with branded icons, a scoped service worker, and Insights exclusion in standalone mode.
+Source commit: d4891eb30f66060bc9b11676448f713c9c42c3ff
+Full ZIP: Collect-TCG-Production-2026-12-26-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-24-v01-to-2026-12-26-v01-patch.zip
+Changed files: Manifest, icons, service worker, index meta tags, startup install prompt, analytics exclusion install marker, foundation CSS, cache references, PWA tests, workflow and baseline.
+SQL required: None.
+Validation: Manifest fields and icon dimensions, HTML PWA meta tags, service worker registration and no-stale-data cache rules, install prompt standalone hiding, Chromium PWA checks at 1280 and 390 with analytics exclusion, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Synthetic catalogue fixtures. Native iOS Safari and Android Chrome install flows were not exercised. Native Safari and a live owner session were not tested. SQL was not run by this release.
+
+b03a03df620dc2df0f4d6d0cc94b0d16372e3cdf7be9a788cb020274e31db1a9  release/Collect-TCG-Production-2026-12-26-v01-full.zip
+f6792c3cb154e8e00c63b8bc57c2b6e1ae08e1803ee39686d8ba461c4e918900  release/Collect-TCG-Production-2026-12-24-v01-to-2026-12-26-v01-patch.zip
