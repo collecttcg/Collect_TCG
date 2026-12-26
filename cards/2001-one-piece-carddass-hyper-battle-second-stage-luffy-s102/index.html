@@ -31,18 +31,60 @@
 <!-- MOBILE OVERVIEW FIX: all pill rows visible; price remains below complete pill group -->
 <!-- MOBILE CARD HEIGHT FIX: content controls height; image crops to match -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <link rel="preconnect" href="https://cbzytysxtdcqxuckspye.supabase.co" crossorigin>
   <meta name="collect-tcg-app-version" content="3">
-  <meta name="theme-color" content="#111216">
+  <meta name="theme-color" content="#0F1012">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Collect TCG">
   <link rel="manifest" href="./collect-tcg-manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/shop-logo.png">
+  <script>
+    (function(){
+      try{
+        var key="collect_tcg_analytics_excluded_device_v1";
+        var cookie="collect_tcg_analytics_excluded_v1=";
+        var params=new URLSearchParams(location.search||"");
+        var hash=String(location.hash||"");
+        var hashQuery=hash.indexOf("?")>=0 ? hash.slice(hash.indexOf("?")+1) : "";
+        var marked=params.get("insights_excluded")==="1" || new URLSearchParams(hashQuery).get("insights_excluded")==="1";
+        var stored=false;
+        try{ stored=localStorage.getItem(key)==="1"; }catch(e){}
+        var cookieSet=String(document.cookie||"").split(";").some(function(part){ return part.trim().indexOf(cookie)===0 && part.trim().slice(cookie.length)==="1"; });
+        if(marked){
+          try{ localStorage.setItem(key,"1"); stored=true; }catch(e){}
+        }
+        if(marked || stored || cookieSet){
+          var link=document.querySelector('link[rel="manifest"]');
+          if(link){
+            var root=(location.pathname==="/Collect_TCG" || location.pathname.indexOf("/Collect_TCG/")===0) ? "/Collect_TCG/" : "/";
+            var manifest={
+              id:"/Collect_TCG/",
+              name:"Collect TCG MY & SG",
+              short_name:"Collect TCG",
+              start_url:root+"?insights_excluded=1",
+              scope:root,
+              display:"standalone",
+              background_color:"#0F1012",
+              theme_color:"#0F1012",
+              icons:[
+                {src:root+"assets/icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
+                {src:root+"assets/icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},
+                {src:root+"assets/icon-512-maskable.png",sizes:"512x512",type:"image/png",purpose:"maskable"}
+              ]
+            };
+            link.setAttribute("href", URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"})));
+          }
+        }
+      }catch(e){}
+    })();
+  </script>
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/shop-logo.png">
 <title>2001 · One Piece Carddass Hyper Battle · Grand Line Compilation 2 · LUFFY · S102 | Collect TCG MY &amp; SG</title>
 <!-- SEO_PHASE1_META_START -->
@@ -109,7 +151,7 @@
   <!-- v56: Fixes the collage settings modal being hidden by the global owner-auth-only display:none rule. Owner access remains enforced before the modal can open. -->
   <!-- v50: Overview/listing thumbnails dimmed a little more for eye comfort. -->
   <!-- v83: Built from working v62. Only Post Generator formatting, session-duration Insights (10s heartbeat + Beacon/keepalive flush), and Post Generator ZIP final Inventory QR were added. Listing/Add/Edit/watermark code remains v62. -->
-<link rel="stylesheet" href="./src/styles/01-foundation.css?v=2026-09-29-v06&amp;owner-filter=2026-11-22-v06&amp;owner-details=2026-11-27-v06&amp;tools=2026-12-08-v01">
+<link rel="stylesheet" href="./src/styles/01-foundation.css?v=2026-09-29-v06&amp;owner-filter=2026-11-22-v06&amp;owner-details=2026-11-27-v06&amp;tools=2026-12-08-v01&amp;pwa=2026-12-26-v01">
 <link rel="stylesheet" href="./assets/about-buying.css?v=2026-11-25-v07">
 <link rel="stylesheet" href="./src/styles/02-components.css?v=2026-11-15-v04&amp;toolbar=2026-11-23-v04&amp;facebook-filter=2026-12-01-v02&amp;purchase-cta=2026-12-14-v01&amp;nav=2026-12-22-v01">
 </head>
@@ -358,10 +400,10 @@
   </div>
 </div>
 
-<div class="pwa-install-banner" id="pwaInstallBanner" hidden>
+<div class="pwa-install-banner" id="pwaInstallBanner" hidden role="dialog" aria-labelledby="pwaInstallTitle" aria-describedby="pwaInstallCopy">
   <div class="pwa-install-copy">
-    <strong>Install Collect TCG</strong>
-    <span>Open the catalogue faster from your Home Screen.</span>
+    <strong id="pwaInstallTitle">Install Collect TCG</strong>
+    <span id="pwaInstallCopy">Open the catalogue faster from your Home Screen.</span>
   </div>
   <div class="pwa-install-actions">
     <button type="button" class="btn-ghost" id="pwaInstallDismiss">Later</button>
@@ -823,6 +865,6 @@
 
 
 <!-- V48: Recently Added uses the exact same storefront row structure/count as High Value/Vintage/Recently Sold. -->
-<script type="module" src="./src/main.js?v=2026-12-24-v01"></script>
+<script type="module" src="./src/main.js?v=2026-12-26-v01"></script>
 </body>
 </html>
