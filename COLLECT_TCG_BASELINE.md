@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `044c91cce53c683ee1fe721ef0bb3dd0ef584351`.
-- Production latest non-baseline commit: `16e5b0fb6430c6c7315d60b0113144df34b4f5b6`.
-- Production rollback ref: `da2db3e1292c19cc899f5fbc035ee515a783e8ca`.
-- Latest local release manifest: [`2026-12-26-v02`](release-manifests/2026-12-26-v02.txt) from `ed447dd0bd2c6c8cd0abb559a0c70a138e8e0886`.
-- Latest local change: `16e5b0fb6430c6c7315d60b0113144df34b4f5b6` · Production 2026-12-27-v01: Logo only watermark and eBay Logo-only downloads (#7).
+- Production latest non-baseline commit: `55907e5250cc8ea1e95f53f02bb9d754a06d8d77`.
+- Production rollback ref: `55907e5250cc8ea1e95f53f02bb9d754a06d8d77`.
+- Latest local release manifest: [`2026-12-27-v01`](release-manifests/2026-12-27-v01.txt) from `a7988d71cc2e745fcb032f3a6e1dedb9826c479f`.
+- Latest local change: `55907e5250cc8ea1e95f53f02bb9d754a06d8d77` · Production 2026-12-27-v01: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
