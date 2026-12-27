@@ -9,7 +9,7 @@ function read(path){
   return fs.readFileSync(new URL(path, import.meta.url), "utf8");
 }
 
-test("eBay listing image ZIP uses stored originals and omits the inventory QR while Facebook keeps both", async ()=>{
+test("eBay listing image ZIP uses logo-only photos from stored originals and omits the inventory QR while Facebook keeps both", async ()=>{
   const app={};
   registerDetails(app);
   const card={
@@ -47,6 +47,7 @@ test("eBay listing image ZIP uses stored originals and omits the inventory QR wh
   app.imageSourceToBlob=async src=>{fetched.push(src);return new Blob([src],{type:"image/jpeg"});};
   app.imageExtensionFromBlob=()=>"jpg";
   app.createInventoryQrDownloadBlob=async()=>{qrBuilds+=1;return new Blob(["inventory-qr"],{type:"image/png"});};
+  app.renderLogoOnlyDownloadBlob=async src=>{fetched.push(src);return new Blob(["logo-only:"+src],{type:"image/jpeg"});};
   app.ensureJsZip=async()=>Zip;
   const originalCreate=URL.createObjectURL;
   const originalRevoke=URL.revokeObjectURL;
@@ -58,7 +59,7 @@ test("eBay listing image ZIP uses stored originals and omits the inventory QR wh
     body:{appendChild(){}}
   };
   try{
-    const ebay=await app.downloadSingleCardImagesZip(card,null,{includeInventoryQr:false,useOriginalPhotos:true});
+    const ebay=await app.downloadSingleCardImagesZip(card,null,{includeInventoryQr:false,useLogoOnlyPhotos:true});
     assert.equal(ebay.added,2);
     assert.equal(ebay.failed.length,0);
     assert.equal(soldOverlay,0);
@@ -71,7 +72,7 @@ test("eBay listing image ZIP uses stored originals and omits the inventory QR wh
       "https://cdn.example/original.jpg",
       "https://cdn.example/legacy-only.jpg"
     ]);
-    assert.equal(await zips[0].files[0].blob.text(),"https://cdn.example/original.jpg");
+    assert.equal(await zips[0].files[0].blob.text(),"logo-only:https://cdn.example/original.jpg");
 
     fetched.length=0;
     const facebook=await app.downloadSingleCardImagesZip(card);
@@ -85,7 +86,7 @@ test("eBay listing image ZIP uses stored originals and omits the inventory QR wh
 
     app.variantReadError=new Error("variant read failed");
     await assert.rejects(
-      ()=>app.downloadSingleCardImagesZip(card,null,{useOriginalPhotos:true,includeInventoryQr:false}),
+      ()=>app.downloadSingleCardImagesZip(card,null,{useLogoOnlyPhotos:true,includeInventoryQr:false}),
       /variant read failed/
     );
     assert.equal(zips.length,2);
@@ -98,14 +99,14 @@ test("eBay listing image ZIP uses stored originals and omits the inventory QR wh
     const presentation=read("../src/features/cards/presentation.js");
     assert.equal((marketplace.match(/downloadEbayListingImagesZip\(/g)||[]).length,3);
     assert.match(marketplace,/downloadSingleCardImagesZip\(selectedCard,progressCallback\)/);
-    assert.doesNotMatch(facebookPage,/useOriginalPhotos/);
+    assert.doesNotMatch(facebookPage,/useOriginalPhotos|useLogoOnlyPhotos/);
     assert.match(facebookPage,/downloadSingleCardImagesZip\(\s*card,/);
     assert.match(facebookPage,/downloadSingleCardImagesZip\(\s*selectedCard,/);
-    assert.doesNotMatch(hidden,/downloadSingleCardImagesZip|downloadEbayListingImagesZip|useOriginalPhotos/);
+    assert.doesNotMatch(hidden,/downloadSingleCardImagesZip|downloadEbayListingImagesZip|useOriginalPhotos|useLogoOnlyPhotos/);
     assert.match(hidden,/originalRenderEbayListingGeneratorPage/);
-    assert.doesNotMatch(facebookEbay,/useOriginalPhotos|downloadSingleCardImagesZip/);
+    assert.doesNotMatch(facebookEbay,/useOriginalPhotos|useLogoOnlyPhotos|downloadSingleCardImagesZip/);
     assert.match(facebookEbay,/downloadCardListFirstImagesZip/);
-    assert.doesNotMatch(cardList,/useOriginalPhotos|downloadSingleCardImagesZip/);
+    assert.doesNotMatch(cardList,/useOriginalPhotos|useLogoOnlyPhotos|downloadSingleCardImagesZip/);
     assert.match(presentation,/function getImages\(c\)/);
     assert.doesNotMatch(presentation,/QR|qr/);
   }finally{
