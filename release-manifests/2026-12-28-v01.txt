@@ -1,0 +1,14 @@
+Version: 2026-12-28-v01
+Previous Production: 2026-12-27-v02
+Development promoted from: 2026-12-27-v03 (source f5c95741c510bc7184d6bd789d68d7a4f392126f, manifest 5472fc30f0ff40fba62350a59e20337c13d808da).
+Purpose: Place the Logo only watermark in a clear open corner on any background, scaling down when needed, and leave the photo unwatermarked when no corner fits, without extending the canvas.
+Source commit: d566905463fbdc9f6249902f8104b83ae237261c
+Full ZIP: Collect-TCG-Production-2026-12-28-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-27-v02-to-2026-12-28-v01-patch.zip
+Changed files: Logo-only watermark renderer, placement tests, cache-busting imports, sw.js cache key, generated card page script refs, release workflow, and baseline.
+SQL required: No.
+Validation: Logo-only open-corner placement and eBay exclusion contracts, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Synthetic images only. Native Safari and a live owner session were not tested.
+
+cc73b090285bef8c62272e71af8d4ce806f5d587cea8fa93a2b1d180276fa1f3  release/Collect-TCG-Production-2026-12-28-v01-full.zip
+bc3803f0afc9e7ee0d80d966883c16198a305211e7804a503eda5d199f852ba0  release/Collect-TCG-Production-2026-12-27-v02-to-2026-12-28-v01-patch.zip
