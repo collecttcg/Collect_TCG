@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-27-v02 — Automatic non-overlapping Logo-only watermark placement.
+# 2026-12-28-v01 — Background-agnostic Logo-only corner placement without canvas extension.
 on:
   workflow_dispatch:
   push:
@@ -176,7 +176,7 @@ jobs:
           ! grep -Fq 'analytics-test-exclusion' src/app/register-features.js
           grep -Fq '"start_url": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
           grep -Fq '"scope": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
-          grep -Fq 'collect-tcg-pwa-2026-12-27-v02' sw.js
+          grep -Fq 'collect-tcg-pwa-2026-12-28-v01' sw.js
           grep -Fq -- '--safe-top:env(safe-area-inset-top,0px)' src/styles/01-foundation.css
           grep -Fq 'safe-area=2026-12-26-v02' index.html
           grep -Fq 'viewport-fit=cover' index.html
@@ -273,9 +273,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-27-v02
-          PREVIOUS_VERSION: 2026-12-27-v01
-          PREVIOUS_COMMIT: 55907e5250cc8ea1e95f53f02bb9d754a06d8d77
+          RELEASE_VERSION: 2026-12-28-v01
+          PREVIOUS_VERSION: 2026-12-27-v02
+          PREVIOUS_COMMIT: 4880daec6be0609eb4131a1ae4416962ddfd6a76
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -292,10 +292,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-27-v02-packages
+          name: Collect-TCG-Production-2026-12-28-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-27-v02-full.zip
-            release/Collect-TCG-Production-2026-12-27-v01-to-2026-12-27-v02-patch.zip
+            release/Collect-TCG-Production-2026-12-28-v01-full.zip
+            release/Collect-TCG-Production-2026-12-27-v02-to-2026-12-28-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -303,19 +303,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-27-v02.txt'
+          MANIFEST='release-manifests/2026-12-28-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-27-v02'
-            echo 'Previous version: 2026-12-27-v01'
-            echo 'Dev source: 2026-12-27-v02 (52c61974c1c89199bd88013b6055352159b769f8, manifest cf84d1f7fb078eecad1ddddb3270433e9e773c81)'
-            echo 'Purpose: Place the Logo only watermark in a clear dark-mat corner, or on an automatic slim bottom strip when every corner is occupied, without covering cards.'
+            echo 'Version: 2026-12-28-v01'
+            echo 'Previous Production: 2026-12-27-v02'
+            echo 'Development promoted from: 2026-12-27-v03 (source f5c95741c510bc7184d6bd789d68d7a4f392126f, manifest 5472fc30f0ff40fba62350a59e20337c13d808da).'
+            echo 'Purpose: Place the Logo only watermark in a clear open corner on any background, scaling down when needed, and leave the photo unwatermarked when no corner fits, without extending the canvas.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-27-v02-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-27-v01-to-2026-12-27-v02-patch.zip'
-            echo 'Changed files: Logo-only watermark renderer, photo editor Move watermark bounds, eBay Logo-only download exclusions, cache-busting imports, sw.js cache key, generated card page script refs, placement tests, release workflow, and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-28-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-27-v02-to-2026-12-28-v01-patch.zip'
+            echo 'Changed files: Logo-only watermark renderer, placement tests, cache-busting imports, sw.js cache key, generated card page script refs, release workflow, and baseline.'
             echo 'SQL required: No.'
-            echo 'Validation: Logo-only auto-placement and eBay exclusion contracts, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Logo-only open-corner placement and eBay exclusion contracts, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Synthetic images only. Native Safari and a live owner session were not tested.'
             echo
             cat release/checksums.txt
@@ -323,7 +323,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-27-v02: record package validation'
+          git commit -m 'Production 2026-12-28-v01: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
