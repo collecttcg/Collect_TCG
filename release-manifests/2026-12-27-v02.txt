@@ -1,0 +1,14 @@
+Version: 2026-12-27-v02
+Previous version: 2026-12-27-v01
+Dev source: 2026-12-27-v02 (52c61974c1c89199bd88013b6055352159b769f8, manifest cf84d1f7fb078eecad1ddddb3270433e9e773c81)
+Purpose: Place the Logo only watermark in a clear dark-mat corner, or on an automatic slim bottom strip when every corner is occupied, without covering cards.
+Source commit: 9b04062bb8e2de160d0d546984e7a2b96aa24597
+Full ZIP: Collect-TCG-Production-2026-12-27-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-27-v01-to-2026-12-27-v02-patch.zip
+Changed files: Logo-only watermark renderer, photo editor Move watermark bounds, eBay Logo-only download exclusions, cache-busting imports, sw.js cache key, generated card page script refs, placement tests, release workflow, and baseline.
+SQL required: No.
+Validation: Logo-only auto-placement and eBay exclusion contracts, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Synthetic images only. Native Safari and a live owner session were not tested.
+
+8c0646bc899630be3389cc78fd55fe2c795eb1923f43cc3486e6d0be402a4b45  release/Collect-TCG-Production-2026-12-27-v02-full.zip
+4d21b5c2203e3ce503edfca1e7858969789305be8b340d88bddf42d94c5479b1  release/Collect-TCG-Production-2026-12-27-v01-to-2026-12-27-v02-patch.zip
