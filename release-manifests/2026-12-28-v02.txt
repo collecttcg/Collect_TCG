@@ -1,0 +1,14 @@
+Version: 2026-12-28-v02
+Previous Production: 2026-12-28-v01
+Development promoted from: 2026-12-28-v01 (source 60dbb2a65f74e1aed58ca38aa68787f1df9ece6e, manifest 3e71e6b82f57779dca5e03fc56dc40d74f3ef5a2).
+Purpose: Keep the Inventory and Sold Active filters bar in document flow above the card grid on mobile, with no overlap or leftover gap.
+Source commit: b152226b40d7ff72619d3934a6eb131ad061cd5d
+Full ZIP: Collect-TCG-Production-2026-12-28-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-28-v01-to-2026-12-28-v02-patch.zip
+Changed files: Active-filters CSS, cache-busting CSS/JS imports, sw.js cache key, generated card page asset refs, release workflow, and baseline.
+SQL required: No.
+Validation: Active-filters document-flow CSS, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Native Safari and a live owner session were not tested.
+
+588d8fbce75432ba00c1b958445ac427bb04055c29bab9b265eca2a2270c62c0  release/Collect-TCG-Production-2026-12-28-v02-full.zip
+50e50a074b29bd869618f655ee48705a125ddd478d6cfdfaf230da96f020df93  release/Collect-TCG-Production-2026-12-28-v01-to-2026-12-28-v02-patch.zip
