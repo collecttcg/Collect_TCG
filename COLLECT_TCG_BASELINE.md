@@ -18,7 +18,7 @@ Promotes approved Development `2026-12-30-v04` (`682171f35c3e3a4de0fffbf4b695b90
 
 SQL: Not required.
 
-This note is the engineering record for the open review PR. Production Release packaging, Pages deployment and `production-last-known-good` advancement wait for merge. Previous Production rollback remains `7c7587f517c5792741484a364bb9e01a7c35628e` until this release deploys. Local Production checks are recorded after validation. `npm run validate` is not defined in Production because the repository has no `package.json`. Native Safari and a live owner session were not tested.
+This note is the engineering record for the open review PR. Production Release packaging, Pages deployment and `production-last-known-good` advancement wait for merge. Previous Production rollback remains `7c7587f517c5792741484a364bb9e01a7c35628e` until this release deploys. Local Production checks passed: `node --check` on changed JS and all `src/**/*.js`, 40 Node tests including Carousell auto-pick fill-to-10 and settled ZIP coverage, CSS checks, retained Production contracts, and a synthetic Chromium fixture against Production root files with a 12-photo raw Error Luffy C02 card and no live analytics traffic. At 1280×800 and 390×844 the photo grid showed `10 / 10 selected`, kept photos #1 and #2, and kept the Error comparison photo last. `npm run validate` is not defined in Production because the repository has no `package.json`. Native Safari and a live owner session were not tested.
 
 ## Production 2026-12-30-v01 · Carousell generator from Development 2026-12-30-v03
 
