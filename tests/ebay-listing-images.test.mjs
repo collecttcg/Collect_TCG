@@ -98,7 +98,8 @@ test("eBay listing image ZIP uses logo-only photos from stored originals and omi
     const cardList=read("../src/features/social/posts-card-list.js");
     const presentation=read("../src/features/cards/presentation.js");
     assert.equal((marketplace.match(/downloadEbayListingImagesZip\(/g)||[]).length,3);
-    assert.match(marketplace,/downloadSingleCardImagesZip\(selectedCard,progressCallback\)/);
+    assert.match(marketplace,/selectDisplayedImages:\(\)=>selectedImages\(\)/);
+    assert.match(marketplace,/useLogoOnlyPhotos:true/);
     assert.doesNotMatch(facebookPage,/useOriginalPhotos|useLogoOnlyPhotos/);
     assert.match(facebookPage,/downloadSingleCardImagesZip\(\s*card,/);
     assert.match(facebookPage,/downloadSingleCardImagesZip\(\s*selectedCard,/);
