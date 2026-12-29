@@ -18,7 +18,7 @@ Promotes approved Development `2026-12-30-v05` (`c237128b0048ea7ddd7a20338dc21a3
 
 SQL: Not required.
 
-This note is the engineering record for the open review PR. Production Release packaging, Pages deployment and `production-last-known-good` advancement wait for merge. Previous Production rollback remains `7622cc6bcf77768b2658e42677cca4856f18ab51` until this release deploys. Local Production checks are recorded after validation. `npm run validate` is not defined in Production because the repository has no `package.json`. Native Safari and a live owner session were not tested.
+This note is the engineering record for the open review PR. Production Release packaging, Pages deployment and `production-last-known-good` advancement wait for merge. Previous Production rollback remains `7622cc6bcf77768b2658e42677cca4856f18ab51` until this release deploys. Local Production checks passed: `node --check` on changed JS and all `src/**/*.js`, 41 Node tests including Carousell lot Character/Set/title coverage, CSS checks and retained Production contracts. Node fixtures produced LOT OF 36 Character `Hyper Battle Lot 36 Cards`, Set `Grand Line Compilation 1`, Card Number `C399 S96`, MY title `ONE PIECE CARDDASS HYPER BATTLE Grand Line Compilation 1 2001 36 CARD LOT C399 S96`; and LOT 8 Character `Hyper Battle Lot 8 Cards`, Set `2nd Stage`, Card Number `C44 S09 ETC`, MY title `ONE PIECE CARDDASS HYPER BATTLE 2nd Stage 2000 8 CARD LOT C44 S09 ETC`. `npm run validate` is not defined in Production because the repository has no `package.json`. Native Safari and a live owner session were not tested.
 
 ## Production 2026-12-30-v02 · Carousell auto-pick fills 10 from Development 2026-12-30-v04
 
