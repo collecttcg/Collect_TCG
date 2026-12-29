@@ -1,0 +1,14 @@
+Version: 2026-12-30-v03
+Previous Production: 2026-12-30-v02
+Development promoted from: 2026-12-30-v05 (source c237128b0048ea7ddd7a20338dc21a35810421a5).
+Purpose: Carousell lot Character, Set, Card Number and MY title outputs keep the count and drop OF filler.
+Source commit: c74a8b2c011d5a35effbbdb849172b3f0dad2435
+Full ZIP: Collect-TCG-Production-2026-12-30-v03-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-30-v02-to-2026-12-30-v03-patch.zip
+Changed files: Carousell marketplace generator, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.
+SQL required: No.
+Validation: Carousell lot Character/Set/title Node tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Native Safari and a live owner session were not tested.
+
+5ebbedd16ccf77e55a3f4140b8f8b18a27da22504ac8cfaeabd621d05d5e0119  release/Collect-TCG-Production-2026-12-30-v03-full.zip
+8870d77204f0710c9856b29f44d522bf4102301115081c84406f8063a15d9740  release/Collect-TCG-Production-2026-12-30-v02-to-2026-12-30-v03-patch.zip
