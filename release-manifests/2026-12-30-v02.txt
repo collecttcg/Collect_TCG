@@ -1,0 +1,14 @@
+Version: 2026-12-30-v02
+Previous Production: 2026-12-30-v01
+Development promoted from: 2026-12-30-v04 (source 682171f35c3e3a4de0fffbf4b695b90f3fabbf5b).
+Purpose: Carousell auto-pick fills 10 photos and the ZIP waits for the settled selection.
+Source commit: fa446f71a6c11f7efcf35d2b7d543000716cd307
+Full ZIP: Collect-TCG-Production-2026-12-30-v02-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-30-v01-to-2026-12-30-v02-patch.zip
+Changed files: Carousell marketplace generator, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.
+SQL required: No.
+Validation: Carousell auto-pick fill-to-10 and settled ZIP Node tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Native Safari and a live owner session were not tested.
+
+04656e5ce647b708a335cf7658b269f932a9547537cc0a5fbd91ee7e1bc4d57e  release/Collect-TCG-Production-2026-12-30-v02-full.zip
+a9f65d16e2581ec5d7b0051babb1b84b708f7ea18f6257c67fc59eb7bd70515b  release/Collect-TCG-Production-2026-12-30-v01-to-2026-12-30-v02-patch.zip
