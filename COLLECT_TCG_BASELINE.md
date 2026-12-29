@@ -4,10 +4,10 @@
 ## GitHub state
 
 - Development latest non-baseline commit: `d9c4d932cd027d7c9de837b8c5bdb9371a728a72`.
-- Production latest non-baseline commit: `dad376a606f4674b4eaaf3033ec39221a77e0390`.
-- Production rollback ref: `7622cc6bcf77768b2658e42677cca4856f18ab51`.
-- Latest local release manifest: [`2026-12-30-v02`](release-manifests/2026-12-30-v02.txt) from `fa446f71a6c11f7efcf35d2b7d543000716cd307`.
-- Latest local change: `58173f02f0f412bab083cb6ddc8a93c9717e5ba6` · Production 2026-12-30-v03: Carousell lot Character/Set/title outputs.
+- Production latest non-baseline commit: `ed79cc9be4980bc92daf7b354064839b88abf661`.
+- Production rollback ref: `ed79cc9be4980bc92daf7b354064839b88abf661`.
+- Latest local release manifest: [`2026-12-30-v03`](release-manifests/2026-12-30-v03.txt) from `c74a8b2c011d5a35effbbdb849172b3f0dad2435`.
+- Latest local change: `ed79cc9be4980bc92daf7b354064839b88abf661` · Production 2026-12-30-v03: record package validation.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
