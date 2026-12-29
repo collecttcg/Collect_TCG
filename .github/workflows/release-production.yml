@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-30-v02 — Carousell auto-pick fills 10 and ZIP waits for settled selection.
+# 2026-12-30-v03 — Carousell lot Character/Set/title outputs.
 on:
   workflow_dispatch:
   push:
@@ -176,7 +176,7 @@ jobs:
           ! grep -Fq 'analytics-test-exclusion' src/app/register-features.js
           grep -Fq '"start_url": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
           grep -Fq '"scope": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
-          grep -Fq 'collect-tcg-pwa-2026-12-30-v02' sw.js
+          grep -Fq 'collect-tcg-pwa-2026-12-30-v03' sw.js
           grep -Fq -- '--safe-top:env(safe-area-inset-top,0px)' src/styles/01-foundation.css
           grep -Fq 'safe-area=2026-12-26-v02' index.html
           grep -Fq 'viewport-fit=cover' index.html
@@ -273,9 +273,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-30-v02
-          PREVIOUS_VERSION: 2026-12-30-v01
-          PREVIOUS_COMMIT: 7c7587f517c5792741484a364bb9e01a7c35628e
+          RELEASE_VERSION: 2026-12-30-v03
+          PREVIOUS_VERSION: 2026-12-30-v02
+          PREVIOUS_COMMIT: 7622cc6bcf77768b2658e42677cca4856f18ab51
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -292,10 +292,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-30-v02-packages
+          name: Collect-TCG-Production-2026-12-30-v03-packages
           path: |
-            release/Collect-TCG-Production-2026-12-30-v02-full.zip
-            release/Collect-TCG-Production-2026-12-30-v01-to-2026-12-30-v02-patch.zip
+            release/Collect-TCG-Production-2026-12-30-v03-full.zip
+            release/Collect-TCG-Production-2026-12-30-v02-to-2026-12-30-v03-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -303,19 +303,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-30-v02.txt'
+          MANIFEST='release-manifests/2026-12-30-v03.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-30-v02'
-            echo 'Previous Production: 2026-12-30-v01'
-            echo 'Development promoted from: 2026-12-30-v04 (source 682171f35c3e3a4de0fffbf4b695b90f3fabbf5b).'
-            echo 'Purpose: Carousell auto-pick fills 10 photos and the ZIP waits for the settled selection.'
+            echo 'Version: 2026-12-30-v03'
+            echo 'Previous Production: 2026-12-30-v02'
+            echo 'Development promoted from: 2026-12-30-v05 (source c237128b0048ea7ddd7a20338dc21a35810421a5).'
+            echo 'Purpose: Carousell lot Character, Set, Card Number and MY title outputs keep the count and drop OF filler.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-30-v02-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-30-v01-to-2026-12-30-v02-patch.zip'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-30-v03-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-30-v02-to-2026-12-30-v03-patch.zip'
             echo 'Changed files: Carousell marketplace generator, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.'
             echo 'SQL required: No.'
-            echo 'Validation: Carousell auto-pick fill-to-10 and settled ZIP Node tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Carousell lot Character/Set/title Node tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Native Safari and a live owner session were not tested.'
             echo
             cat release/checksums.txt
@@ -323,7 +323,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-30-v02: record package validation'
+          git commit -m 'Production 2026-12-30-v03: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
