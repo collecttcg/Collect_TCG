@@ -1,0 +1,14 @@
+Version: 2026-12-30-v01
+Previous Production: 2026-12-28-v02
+Development promoted from: 2026-12-30-v03 (source bb8b53ed20da1babaa9da526ac32fd71ef080f36).
+Purpose: Carousell generator with MY title, per-field SG outputs, shipping rules, and a 10-photo Logo-only pick.
+Source commit: b29111683551bf1339355c1c41173c1efd4c2737
+Full ZIP: Collect-TCG-Production-2026-12-30-v01-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-28-v02-to-2026-12-30-v01-patch.zip
+Changed files: Carousell marketplace generator, Logo-only photo helpers, card image ZIP selection, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.
+SQL required: No.
+Validation: Carousell title/per-field/shipping/photo Node tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Native Safari and a live owner session were not tested.
+
+7a90410d2610bf7d82b0c7c07708bad334be2fe95e7eb7c853364d0cf52d2175  release/Collect-TCG-Production-2026-12-30-v01-full.zip
+f3e05c2783644edc345d18c0a931fc94f3fdc936b6f1649ba3413c33ac25b41c  release/Collect-TCG-Production-2026-12-28-v02-to-2026-12-30-v01-patch.zip
