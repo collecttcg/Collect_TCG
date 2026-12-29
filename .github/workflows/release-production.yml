@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-30-v01 — Carousell Post title section and removal of COD rules from the listing description.
+# 2026-12-30-v01 — Carousell generator: title, character, shipping rules, 10-photo pick.
 on:
   workflow_dispatch:
   push:
@@ -122,7 +122,7 @@ jobs:
           grep -Fq 'logoOnlyAllCardsBtn' src/features/owner/image-maintenance.js
           grep -Fq 'downloadEbayListingImagesZip(selected,(done,total)=>{prepareListing.textContent=' src/features/social/posts-marketplace.js
           grep -Fq 'downloadEbayListingImagesZip(selected,(done,total)=>{downloadImages.textContent=' src/features/social/posts-marketplace.js
-          grep -Fq 'downloadSingleCardImagesZip(selectedCard,progressCallback)' src/features/social/posts-marketplace.js
+          grep -Fq 'selectDisplayedImages:()=>selectedImages()' src/features/social/posts-marketplace.js
           ! grep -Fq 'useOriginalPhotos' src/features/social/posts.js
           ! grep -Fq 'useLogoOnlyPhotos' src/features/social/posts.js
           grep -Fq 'if(throwOnError) throw error;' src/services/catalogue.js
@@ -308,14 +308,14 @@ jobs:
           {
             echo 'Version: 2026-12-30-v01'
             echo 'Previous Production: 2026-12-28-v02'
-            echo 'Development promoted from: 2026-12-30-v01 (source 643d13668f6ceb670e2f2e9dc93320dde8c0d031).'
-            echo 'Purpose: Add a Carousell listing title with Copy title, reuse the eBay title builder, and remove COD rules from the Carousell listing description.'
+            echo 'Development promoted from: 2026-12-30-v02 (source 306bbfab86a603095c25336b14502ef1c1da26d7).'
+            echo 'Purpose: Carousell generator with 255-character title, Character Others, shipping rules, and a 10-photo Logo-only pick.'
             echo "Source commit: $(git rev-parse HEAD)"
             echo 'Full ZIP: Collect-TCG-Production-2026-12-30-v01-full.zip'
             echo 'Patch ZIP: Collect-TCG-Production-2026-12-28-v02-to-2026-12-30-v01-patch.zip'
-            echo 'Changed files: Carousell/eBay marketplace generator, post locale strings, cache-busting JS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.'
+            echo 'Changed files: Carousell marketplace generator, Logo-only photo helpers, card image ZIP selection, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.'
             echo 'SQL required: No.'
-            echo 'Validation: Carousell title/COD Node tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Carousell title/character/shipping/photo Node tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Native Safari and a live owner session were not tested.'
             echo
             cat release/checksums.txt
