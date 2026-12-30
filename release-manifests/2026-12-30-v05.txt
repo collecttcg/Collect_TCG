@@ -1,0 +1,14 @@
+Version: 2026-12-30-v05
+Previous Production: 2026-12-30-v04
+Development promoted from: 2026-12-30-v07 (source 7196bb844cbc7c0b389642e6ad2254800d2bb5d2).
+Purpose: Owner Rarity field and Carousell rarity detection from the card title.
+Source commit: 57fbc94a3363d0598bc042269961d5a1367bc8d4
+Full ZIP: Collect-TCG-Production-2026-12-30-v05-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-30-v04-to-2026-12-30-v05-patch.zip
+Changed files: Owner card editor Rarity field, catalogue blank rarity mapping, Carousell rarity detection, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.
+SQL required: No.
+Validation: Carousell rarity detection tests, catalogue blank rarity mapping, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Native Safari and a live owner session were not tested.
+
+2f3470d9ac416fb18e8c34496f0329d53aa9384c5a5e037bb353378b9fb3b561  release/Collect-TCG-Production-2026-12-30-v05-full.zip
+f1c0df8fda0f74fd3aba06b8cd9ad50cfdedd5795be7e7682acc02331921694e  release/Collect-TCG-Production-2026-12-30-v04-to-2026-12-30-v05-patch.zip
