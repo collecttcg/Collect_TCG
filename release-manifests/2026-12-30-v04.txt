@@ -1,0 +1,14 @@
+Version: 2026-12-30-v04
+Previous Production: 2026-12-30-v03
+Development promoted from: 2026-12-30-v06 (source fd20a9e20cc8f1041b869c5cd159aaf57f3a216e).
+Purpose: Private owner Carousell MY/SG listing URLs and 1st Stage Error comparison photo auto-pick.
+Source commit: d1beda5dbc3bb8106eeb2ed30697dfe4ca41f704
+Full ZIP: Collect-TCG-Production-2026-12-30-v04-full.zip
+Patch ZIP: Collect-TCG-Production-2026-12-30-v03-to-2026-12-30-v04-patch.zip
+Changed files: Owner card editor private listing fields, inventory owner link filters, Carousell photo auto-pick, logo-only ZIP skip, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.
+SQL required: No.
+Validation: Private Carousell listing URL tests, Error comparison auto-pick tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.
+Validation limitations: Native Safari and a live owner session were not tested.
+
+8c264a68e69f4b96cd41fe97d4a4fd86c00f9410e8ad5e0c2ebed9aa4755efc3  release/Collect-TCG-Production-2026-12-30-v04-full.zip
+b22ece5ec3b5c445eb8abcc1f080de559c87c8e7633d1a1cc681ac87b653d050  release/Collect-TCG-Production-2026-12-30-v03-to-2026-12-30-v04-patch.zip
