@@ -3,11 +3,11 @@
 <!-- BEGIN AUTOMATED BASELINE STATE -->
 ## GitHub state
 
-- Development latest non-baseline commit: `62003982c29ad8aac92a62a1c008e3c197a85d4b`.
-- Production latest non-baseline commit: `56cc5fd0f69fdd5a06cbfe056a785bf07139d7d0`.
-- Production rollback ref: `ed79cc9be4980bc92daf7b354064839b88abf661`.
-- Latest local release manifest: [`2026-12-30-v03`](release-manifests/2026-12-30-v03.txt) from `c74a8b2c011d5a35effbbdb849172b3f0dad2435`.
-- Latest local change: `56cc5fd0f69fdd5a06cbfe056a785bf07139d7d0` · chore: refresh Production SEO card pages [skip ci].
+- Development latest non-baseline commit: `ab2d182bf88dc4997940921b947b32897cf8d076`.
+- Production latest non-baseline commit: `581ff185b07ab4641e0f4686d64e595247a2813d`.
+- Production rollback ref: `3494474dac24ec7ec84f71ace90a17df4b1f3fc6`.
+- Latest local release manifest: [`2026-12-30-v04`](release-manifests/2026-12-30-v04.txt) from `d1beda5dbc3bb8106eeb2ed30697dfe4ca41f704`.
+- Latest local change: `b938c0a706f0420651e678954c2aa8701775b9fc` · Production 2026-12-30-v05: Rarity field and Carousell rarity detection.
 
 This section records GitHub state. The release manifest and workflow results determine validation and deployment status.
 <!-- END AUTOMATED BASELINE STATE -->
