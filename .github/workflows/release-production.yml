@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-30-v04 — private Carousell links and Error comparison auto-pick.
+# 2026-12-30-v05 — Rarity field and Carousell rarity detection.
 on:
   workflow_dispatch:
   push:
@@ -176,7 +176,7 @@ jobs:
           ! grep -Fq 'analytics-test-exclusion' src/app/register-features.js
           grep -Fq '"start_url": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
           grep -Fq '"scope": "/Collect_TCG/"' collect-tcg-manifest.webmanifest
-          grep -Fq 'collect-tcg-pwa-2026-12-30-v04' sw.js
+          grep -Fq 'collect-tcg-pwa-2026-12-30-v05' sw.js
           grep -Fq -- '--safe-top:env(safe-area-inset-top,0px)' src/styles/01-foundation.css
           grep -Fq 'safe-area=2026-12-26-v02' index.html
           grep -Fq 'viewport-fit=cover' index.html
@@ -273,9 +273,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-30-v04
-          PREVIOUS_VERSION: 2026-12-30-v03
-          PREVIOUS_COMMIT: ed79cc9be4980bc92daf7b354064839b88abf661
+          RELEASE_VERSION: 2026-12-30-v05
+          PREVIOUS_VERSION: 2026-12-30-v04
+          PREVIOUS_COMMIT: 3494474dac24ec7ec84f71ace90a17df4b1f3fc6
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -292,10 +292,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-30-v04-packages
+          name: Collect-TCG-Production-2026-12-30-v05-packages
           path: |
-            release/Collect-TCG-Production-2026-12-30-v04-full.zip
-            release/Collect-TCG-Production-2026-12-30-v03-to-2026-12-30-v04-patch.zip
+            release/Collect-TCG-Production-2026-12-30-v05-full.zip
+            release/Collect-TCG-Production-2026-12-30-v04-to-2026-12-30-v05-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -303,19 +303,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-30-v04.txt'
+          MANIFEST='release-manifests/2026-12-30-v05.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-30-v04'
-            echo 'Previous Production: 2026-12-30-v03'
-            echo 'Development promoted from: 2026-12-30-v06 (source fd20a9e20cc8f1041b869c5cd159aaf57f3a216e).'
-            echo 'Purpose: Private owner Carousell MY/SG listing URLs and 1st Stage Error comparison photo auto-pick.'
+            echo 'Version: 2026-12-30-v05'
+            echo 'Previous Production: 2026-12-30-v04'
+            echo 'Development promoted from: 2026-12-30-v07 (source 7196bb844cbc7c0b389642e6ad2254800d2bb5d2).'
+            echo 'Purpose: Owner Rarity field and Carousell rarity detection from the card title.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-30-v04-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-30-v03-to-2026-12-30-v04-patch.zip'
-            echo 'Changed files: Owner card editor private listing fields, inventory owner link filters, Carousell photo auto-pick, logo-only ZIP skip, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2026-12-30-v05-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-30-v04-to-2026-12-30-v05-patch.zip'
+            echo 'Changed files: Owner card editor Rarity field, catalogue blank rarity mapping, Carousell rarity detection, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.'
             echo 'SQL required: No.'
-            echo 'Validation: Private Carousell listing URL tests, Error comparison auto-pick tests, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Carousell rarity detection tests, catalogue blank rarity mapping, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Native Safari and a live owner session were not tested.'
             echo
             cat release/checksums.txt
@@ -323,7 +323,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "$MANIFEST"
-          git commit -m 'Production 2026-12-30-v04: record package validation'
+          git commit -m 'Production 2026-12-30-v05: record package validation'
           git pull --rebase origin main
           git push
       - name: Confirm deployed website files and advance last-known-good
