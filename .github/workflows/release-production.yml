@@ -1,5 +1,5 @@
 name: Production Release
-# 2026-12-30-v05 — Rarity field and Carousell rarity detection.
+# 2027-01-02-v01 — Second private Facebook listing URL.
 on:
   workflow_dispatch:
   push:
@@ -273,9 +273,9 @@ jobs:
           fi
       - name: Create and verify packages
         env:
-          RELEASE_VERSION: 2026-12-30-v05
-          PREVIOUS_VERSION: 2026-12-30-v04
-          PREVIOUS_COMMIT: 3494474dac24ec7ec84f71ace90a17df4b1f3fc6
+          RELEASE_VERSION: 2027-01-02-v01
+          PREVIOUS_VERSION: 2026-12-30-v05
+          PREVIOUS_COMMIT: ac7e162fe564ca368698d6d7daf35ca0e5958d08
         run: |
           set -euo pipefail
           rm -rf .release-patch release
@@ -292,10 +292,10 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: Collect-TCG-Production-2026-12-30-v05-packages
+          name: Collect-TCG-Production-2027-01-02-v01-packages
           path: |
-            release/Collect-TCG-Production-2026-12-30-v05-full.zip
-            release/Collect-TCG-Production-2026-12-30-v04-to-2026-12-30-v05-patch.zip
+            release/Collect-TCG-Production-2027-01-02-v01-full.zip
+            release/Collect-TCG-Production-2026-12-30-v05-to-2027-01-02-v01-patch.zip
             release/checksums.txt
           if-no-files-found: error
           retention-days: 30
@@ -303,19 +303,19 @@ jobs:
         run: |
           set -euo pipefail
           git pull --rebase origin main
-          MANIFEST='release-manifests/2026-12-30-v05.txt'
+          MANIFEST='release-manifests/2027-01-02-v01.txt'
           test ! -e "$MANIFEST"
           {
-            echo 'Version: 2026-12-30-v05'
-            echo 'Previous Production: 2026-12-30-v04'
-            echo 'Development promoted from: 2026-12-30-v07 (source 7196bb844cbc7c0b389642e6ad2254800d2bb5d2).'
-            echo 'Purpose: Owner Rarity field and Carousell rarity detection from the card title.'
+            echo 'Version: 2027-01-02-v01'
+            echo 'Previous Production: 2026-12-30-v05'
+            echo 'Development promoted from: 2027-01-02-v01 (source bd914032ca6235006b5879d032ac911757fe6d43).'
+            echo 'Purpose: Add a second private Facebook listing URL to Owner add/edit and inventory filtering.'
             echo "Source commit: $(git rev-parse HEAD)"
-            echo 'Full ZIP: Collect-TCG-Production-2026-12-30-v05-full.zip'
-            echo 'Patch ZIP: Collect-TCG-Production-2026-12-30-v04-to-2026-12-30-v05-patch.zip'
-            echo 'Changed files: Owner card editor Rarity field, catalogue blank rarity mapping, Carousell rarity detection, cache-busting JS/CSS imports, sw.js cache key, generated card page asset refs, release workflow, tests and baseline.'
+            echo 'Full ZIP: Collect-TCG-Production-2027-01-02-v01-full.zip'
+            echo 'Patch ZIP: Collect-TCG-Production-2026-12-30-v05-to-2027-01-02-v01-patch.zip'
+            echo 'Changed files: Owner listing form/parser/editor, Owner inventory link filter, private Facebook listing validation, cache-busting imports and service worker key, release workflow and baseline.'
             echo 'SQL required: No.'
-            echo 'Validation: Carousell rarity detection tests, catalogue blank rarity mapping, cache-bust and service-worker cache key, existing catalogue and owner fixtures; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
+            echo 'Validation: Private Facebook/Carousell listing URL round-trip, validation and public-column checks; Production JavaScript syntax; Production/retained contracts; SEO workflow guard and SEO self-test/regeneration/output; package integrity.'
             echo 'Validation limitations: Native Safari and a live owner session were not tested.'
             echo
             cat release/checksums.txt
